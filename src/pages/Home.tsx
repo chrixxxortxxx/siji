@@ -44,8 +44,8 @@ export function Home() {
 
       <div className="home-content">
         <section id="home" className="wrap hero">
-          <div className="float hero-photo-wrap">
-            <GazePortrait className="pop hero-photo" src={site.photo} alt={site.name} />
+          <div className="hero-photo-wrap">
+            <GazePortrait className="pop hero-photo" basePath={site.gazePhotos} alt={site.name} />
           </div>
           <div className="hero-text">
             <p className="lab in" style={{ animationDelay: '.15s' }}>{site.tagline}</p>

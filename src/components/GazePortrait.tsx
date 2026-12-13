@@ -1,118 +1,56 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-/**
- * Eye geometry, in pixels of the source photo (public/media/profile.jpg, 480×480).
- * If you swap the photo, re-measure these: each eye's opening (an ellipse) and
- * its iris (a circle).
- */
-const SOURCE_SIZE = 480;
+/** One photo per direction, stored as `${basePath}/${direction}.webp`. */
+export const GAZE_DIRECTIONS = [
+  'center',
+  'up',
+  'up-right',
+  'right',
+  'down-right',
+  'down',
+  'down-left',
+  'left',
+  'up-left',
+] as const;
 
-interface EyeGeometry {
-  /** Eye opening: centre and radii. Only this area is redrawn. */
-  cx: number;
-  cy: number;
-  rx: number;
-  ry: number;
-  /** Iris centre and radius. */
-  ix: number;
-  iy: number;
-  ir: number;
-}
+export type GazeDirection = (typeof GAZE_DIRECTIONS)[number];
 
-const EYES: EyeGeometry[] = [
-  { cx: 202, cy: 144, rx: 16, ry: 5.5, ix: 201.5, iy: 144, ir: 7.5 },
-  { cx: 279.5, cy: 141.5, rx: 15.5, ry: 5.2, ix: 281, iy: 141.5, ir: 7.5 },
-];
+/** The 8 outer directions, clockwise from "right", 45° apart (screen y points down). */
+const RING: GazeDirection[] = ['right', 'down-right', 'down', 'down-left', 'left', 'up-left', 'up', 'up-right'];
 
-/** How far an iris can travel, in source pixels. */
-const MAX_SHIFT_X = 5;
-const MAX_SHIFT_Y = 1.5;
-/** Cursor distance (screen px) at which the eyes reach full travel. */
-const REACH_PX = 260;
-/** Fraction of the remaining distance covered each frame (smoothing). */
-const EASE = 0.18;
-
-const pct = (v: number) => `${(v / SOURCE_SIZE) * 100}%`;
-
-const eyeMid = {
-  x: EYES.reduce((s, e) => s + e.ix, 0) / EYES.length / SOURCE_SIZE,
-  y: EYES.reduce((s, e) => s + e.iy, 0) / EYES.length / SOURCE_SIZE,
-};
-
-function Eye({ eye, src }: { eye: EyeGeometry; src: string }) {
-  const d = eye.ir * 2;
-  const pad = 2.5;
-  const irisStyle: CSSProperties = {
-    left: pct(eye.ix - eye.ir),
-    top: pct(eye.iy - eye.ir),
-    width: pct(d),
-    height: pct(d),
-    backgroundImage: `url(${src})`,
-    backgroundSize: `${(SOURCE_SIZE / d) * 100}%`,
-    backgroundPosition: `${((eye.ix - eye.ir) / (SOURCE_SIZE - d)) * 100}% ${((eye.iy - eye.ir) / (SOURCE_SIZE - d)) * 100}%`,
-    transform: `translate(calc(var(--gx, 0) * ${(MAX_SHIFT_X / d) * 100}%), calc(var(--gy, 0) * ${(MAX_SHIFT_Y / d) * 100}%))`,
-  };
-  const scleraStyle: CSSProperties = {
-    left: pct(eye.ix - eye.ir - pad),
-    top: pct(eye.iy - eye.ir - pad),
-    width: pct(d + pad * 2),
-    height: pct(d + pad * 2),
-  };
-  return (
-    <div className="eye" style={{ clipPath: `ellipse(${pct(eye.rx)} ${pct(eye.ry)} at ${pct(eye.cx)} ${pct(eye.cy)})` }}>
-      <span className="eye-sclera" style={scleraStyle} />
-      <span className="eye-iris" style={irisStyle} />
-    </div>
-  );
-}
+/** Where the face sits in the photo, as fractions of its size: the head turns around this point. */
+const FACE = { x: 0.5, y: 0.32 };
+/** Within this fraction of the photo's width from the face, look straight ahead. */
+const DEAD_ZONE = 0.24;
 
 interface GazePortraitProps {
-  src: string;
+  /** Folder holding the 9 photos, e.g. "/media/gaze". */
+  basePath: string;
   alt: string;
   className?: string;
 }
 
-/** Square portrait whose eyes follow the pointer. */
-export function GazePortrait({ src, alt, className }: GazePortraitProps) {
+/** Portrait whose head turns toward the pointer by swapping between 9 photos. */
+export function GazePortrait({ basePath, alt, className }: GazePortraitProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [direction, setDirection] = useState<GazeDirection>('center');
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let x = 0;
-    let y = 0;
-    let frame = 0;
-
-    const tick = () => {
-      x += (targetX - x) * EASE;
-      y += (targetY - y) * EASE;
-      el.style.setProperty('--gx', x.toFixed(3));
-      el.style.setProperty('--gy', y.toFixed(3));
-      const settled = Math.abs(targetX - x) < 0.002 && Math.abs(targetY - y) < 0.002;
-      frame = settled ? 0 : requestAnimationFrame(tick);
-    };
-    const run = () => {
-      if (!frame) frame = requestAnimationFrame(tick);
-    };
+    if (!el) return;
 
     const lookAt = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width * eyeMid.x);
-      const dy = e.clientY - (r.top + r.height * eyeMid.y);
-      const dist = Math.hypot(dx, dy) || 1;
-      const reach = Math.min(1, dist / REACH_PX);
-      targetX = (dx / dist) * reach;
-      targetY = (dy / dist) * reach;
-      run();
+      const dx = e.clientX - (r.left + r.width * FACE.x);
+      const dy = e.clientY - (r.top + r.height * FACE.y);
+      if (Math.hypot(dx, dy) < r.width * DEAD_ZONE) {
+        setDirection('center');
+        return;
+      }
+      const sector = Math.round(Math.atan2(dy, dx) / (Math.PI / 4));
+      setDirection(RING[(sector + 8) % 8] ?? 'center');
     };
-    const lookAhead = () => {
-      targetX = 0;
-      targetY = 0;
-      run();
-    };
+    const lookAhead = () => setDirection('center');
     const onMouseOut = (e: MouseEvent) => {
       if (!e.relatedTarget) lookAhead(); // pointer left the window
     };
@@ -126,18 +64,22 @@ export function GazePortrait({ src, alt, className }: GazePortraitProps) {
       window.removeEventListener('pointerdown', lookAt);
       document.removeEventListener('mouseout', onMouseOut);
       window.removeEventListener('blur', lookAhead);
-      cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
-    <div ref={ref} className={`portrait${className ? ` ${className}` : ''}`}>
-      <img src={src} alt={alt} />
-      <div aria-hidden="true">
-        {EYES.map((eye) => (
-          <Eye key={`${eye.cx}-${eye.cy}`} eye={eye} src={src} />
-        ))}
-      </div>
+    <div ref={ref} className={`portrait${className ? ` ${className}` : ''}`} role="img" aria-label={alt}>
+      {/* All photos stay mounted so they are loaded before the first turn. */}
+      {GAZE_DIRECTIONS.map((d) => (
+        <img
+          key={d}
+          src={`${basePath}/${d}.webp`}
+          alt=""
+          draggable={false}
+          decoding="async"
+          className={d === direction ? 'on' : undefined}
+        />
+      ))}
     </div>
   );
 }
