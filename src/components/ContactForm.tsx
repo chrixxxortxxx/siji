@@ -48,7 +48,7 @@ export function ContactForm() {
       case 'sent': return "Thanks — your message was sent. I'll get back to you soon.";
       case 'error': return 'Something went wrong. Please try again, or reach out by email.';
       default:
-        if (supabase) return 'Your message goes straight to my inbox.';
+        if (supabase) return 'Your message is sent straight to me.';
         if (emailConfigured) return 'Opens your email app with this message.';
         return 'Sending is not set up yet.';
     }
