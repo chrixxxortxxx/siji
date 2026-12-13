@@ -263,6 +263,8 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .sec { padding: 72px 0; border-top: 1px solid var(--line); }
 .h2 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 32px; }
 .section-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+/* Section heading on the left, an "ALL …" link bottom-right. */
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; }
 .section-kicker { font-size: 15px; color: var(--ink-2); margin: 0; }
 
 .about { display: flex; gap: 64px; flex-wrap: wrap; }
@@ -571,13 +573,11 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .cert-card:hover .cert-actions { color: var(--ink); }
 .cert-verify { position: relative; z-index: 1; color: inherit; } /* above the stretched button */
 .cert-verify:hover { color: var(--link-hover); }
-/* The "see all" card at the end of the home row. */
-.cert-more { justify-content: center; background: none; box-shadow: none; }
-.cert-more::before { border-style: dashed; border-color: var(--line-2); }
-.cert-more-icon { display: grid; place-items: center; padding: 0; background: var(--surface); color: var(--ink-2); border-radius: 50%; }
-.cert-more .cert-open { cursor: pointer; }
-.cert-more:hover .cert-more-icon { color: var(--ink); }
-.cert-more:hover { box-shadow: 0 26px 46px -22px rgb(10 10 10 / .3); background: var(--surface); }
+/* Home: the featured few in one row, centred, each the same width as on the full page. */
+.cert-row { display: flex; flex-wrap: wrap; justify-content: center; }
+.cert-row > .cert-card { flex: 0 0 calc(25% + 12px); } /* +12px makes up for the -6px overlap margins */
+@media (max-width: 900px) { .cert-row > .cert-card { flex-basis: calc(100% / 3 + 12px); } }
+@media (max-width: 560px) { .cert-row > .cert-card { flex-basis: calc(50% + 12px); } }
 @media (max-width: 900px) {
   /* Wider cards swing further when tilted: tilt half as much so a row never covers the links of the row above. */
   .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

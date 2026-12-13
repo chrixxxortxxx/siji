@@ -1,5 +1,4 @@
 import { useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
 import { certCategories, certDate, certImage, certYear, type Certification } from '../data/certifications';
 import type { Screenshot } from '../data/projects';
 import { Icon } from './Icon';
@@ -24,15 +23,15 @@ interface CertWallProps {
   certs: Certification[];
   /** Split into rows under category labels (the full page); otherwise one plain grid (home). */
   grouped?: boolean;
-  /** Adds a last card linking to the page with all of them. */
-  more?: { to: string; total: number };
+  /** A short row centred on the page (home), instead of the left-aligned grid. */
+  centered?: boolean;
 }
 
 /**
  * Certificate cards, slightly tilted and overlapping. A card opens its
  * certificate in the on-page viewer; Verify goes to the issuer's own page.
  */
-export function CertWall({ certs, grouped = false, more }: CertWallProps) {
+export function CertWall({ certs, grouped = false, centered = false }: CertWallProps) {
   const [open, setOpen] = useState<number | null>(null);
 
   const groups = grouped
@@ -50,10 +49,10 @@ export function CertWall({ certs, grouped = false, more }: CertWallProps) {
   return (
     <>
       <div className="cert-wall">
-        {groups.map((g, gi) => (
+        {groups.map((g) => (
           <div key={g.name ?? 'all'} className="rv2">
             {g.name && <h2 className="mono cert-group">{g.name}</h2>}
-            <ul className="cert-grid">
+            <ul className={`cert-grid${centered ? ' cert-row' : ''}`}>
               {g.items.map((c, i) => (
                 <li key={c.image} className="cert-card" style={tilt(i)}>
                   <img className="cert-logo" src={c.logo} alt="" width={36} height={36} loading="lazy" />
@@ -77,19 +76,6 @@ export function CertWall({ certs, grouped = false, more }: CertWallProps) {
                   </div>
                 </li>
               ))}
-              {more && gi === groups.length - 1 && (
-                <li className="cert-card cert-more" style={tilt(g.items.length)}>
-                  <span className="cert-logo cert-more-icon" aria-hidden="true">
-                    <Icon name="arrowRight" size={16} />
-                  </span>
-                  <h3 className="cert-title">
-                    <Link to={more.to} className="cert-open">
-                      See all certifications
-                    </Link>
-                  </h3>
-                  <p className="mono cert-issuer">{more.total} in total</p>
-                </li>
-              )}
             </ul>
           </div>
         ))}

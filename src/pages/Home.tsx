@@ -6,7 +6,7 @@ import { GazePortrait } from '../components/GazePortrait';
 import { FacebookIcon, GitHubIcon, Icon } from '../components/Icon';
 import { ProjectFan } from '../components/ProjectFan';
 import { SkillsStrip } from '../components/SkillsStrip';
-import { certifications, featuredCertifications } from '../data/certifications';
+import { featuredCertifications } from '../data/certifications';
 import { projects } from '../data/projects';
 import { experience, itSupportSkills, links, site } from '../data/site';
 
@@ -171,12 +171,17 @@ export function Home() {
 
         <section id="certifications" className="sec">
           <div className="wrap">
-            <div className="rv">
-              <p className="lab">04 / Certifications</p>
-              <h2 className="h2" style={{ marginBottom: 8 }}>Certifications</h2>
-              <p className="muted-sm cert-intro">The latest few. Click a card to view the certificate.</p>
+            <div className="rv section-head">
+              <div>
+                <p className="lab">04 / Certifications</p>
+                <h2 className="h2" style={{ marginBottom: 8 }}>Certifications</h2>
+                <p className="muted-sm cert-intro">The latest few. Click a card to view the certificate.</p>
+              </div>
+              <Link to="/certifications" className="lnk mono">
+                ALL CERTIFICATIONS <span className="arr"><Icon name="arrowRight" /></span>
+              </Link>
             </div>
-            <CertWall certs={featuredCertifications} more={{ to: '/certifications', total: certifications.length }} />
+            <CertWall certs={featuredCertifications} centered />
           </div>
         </section>
 

@@ -1,22 +1,17 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
-/** One photo per direction, stored as `${basePath}/${direction}.webp`. */
-export const GAZE_DIRECTIONS = [
-  'center',
-  'up',
-  'up-right',
-  'right',
-  'down-right',
-  'down',
-  'down-left',
-  'left',
-  'up-left',
-] as const;
+/** One photo per pose, stored as `${basePath}/${direction}.webp`. */
+export const GAZE_DIRECTIONS = ['center', 'up', 'up-right', 'right', 'down', 'left', 'up-left'] as const;
 
 export type GazeDirection = (typeof GAZE_DIRECTIONS)[number];
 
-/** The 8 outer directions, clockwise from "right", 45° apart (screen y points down). */
-const RING: GazeDirection[] = ['right', 'down-right', 'down', 'down-left', 'left', 'up-left', 'up', 'up-right'];
+/**
+ * Pose for each of the 8 directions around the face, clockwise from "right",
+ * 45° apart (screen y points down). There are no down-left / down-right photos
+ * yet, so from anywhere below him he looks down rather than turning sideways:
+ * going all the way round, every side gets a response.
+ */
+const RING: GazeDirection[] = ['right', 'down', 'down', 'down', 'left', 'up-left', 'up', 'up-right'];
 
 /** Where the face sits in the photo, as fractions of its size: the head turns around this point. */
 const FACE = { x: 0.5, y: 0.32 };
@@ -24,7 +19,7 @@ const FACE = { x: 0.5, y: 0.32 };
 const DEAD_ZONE = 0.24;
 
 interface GazePortraitProps {
-  /** Folder holding the 9 photos, e.g. "/media/gaze". */
+  /** Folder holding one photo per pose, e.g. "/media/gaze". */
   basePath: string;
   /**
    * Folder of matching silhouettes (white, same names). The dark theme uses them
@@ -35,7 +30,7 @@ interface GazePortraitProps {
   className?: string;
 }
 
-/** Portrait whose head turns toward the pointer by swapping between 9 photos. */
+/** Portrait whose head turns toward the pointer by swapping between photos of each pose. */
 export function GazePortrait({ basePath, maskPath, alt, className }: GazePortraitProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [direction, setDirection] = useState<GazeDirection>('center');

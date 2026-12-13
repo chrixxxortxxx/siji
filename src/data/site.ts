@@ -10,7 +10,7 @@ export const site = {
   location: 'Davao City, Philippines',
   school: 'Holy Cross of Davao College',
   photo: '/media/profile.jpg',
-  /** Folder of 9 head-turn photos (center, up, up-right, …) used by the hero portrait. */
+  /** Folder of head-turn photos, one per pose (center, up, up-right, …), used by the hero portrait. */
   gazePhotos: '/media/gaze',
   /** Matching silhouettes for the dark theme's light backing. */
   gazeMasks: '/media/gaze/mask',
