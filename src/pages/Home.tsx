@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ContactForm } from '../components/ContactForm';
+import { GazePortrait } from '../components/GazePortrait';
 import { GitHubIcon, Icon, LinkedInIcon } from '../components/Icon';
 import { ProjectFan } from '../components/ProjectFan';
 import { SkillsStrip } from '../components/SkillsStrip';
@@ -44,7 +45,7 @@ export function Home() {
       <div className="home-content">
         <section id="home" className="wrap hero">
           <div className="float hero-photo-wrap">
-            <img className="pop hero-photo" src={site.photo} alt={site.name} />
+            <GazePortrait className="pop hero-photo" src={site.photo} alt={site.name} />
           </div>
           <div className="hero-text">
             <p className="lab in" style={{ animationDelay: '.15s' }}>{site.tagline}</p>
