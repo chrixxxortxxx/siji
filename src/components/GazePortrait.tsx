@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 /** One photo per pose, stored as `${basePath}/${direction}.webp`. */
-export const GAZE_DIRECTIONS = ['center', 'up', 'up-right', 'right', 'down-right', 'down', 'down-left', 'left', 'up-left'] as const;
+export const GAZE_DIRECTIONS = ['center', 'up', 'up-right', 'right', 'down', 'left', 'up-left'] as const;
 
 export type GazeDirection = (typeof GAZE_DIRECTIONS)[number];
 
 /**
  * Pose for each of the 8 directions around the face, clockwise from "right",
- * 45° apart (screen y points down), so every direction gets its own photo.
- * (down-left / down-right are the "left" / "right" photos with the head tipped
- * down by a warp, since the AI image tool couldn't generate them.)
+ * 45° apart (screen y points down). There are no down-left / down-right photos
+ * yet, so from anywhere below him he looks down rather than turning sideways:
+ * going all the way round, every side gets a response.
  */
-const RING: GazeDirection[] = ['right', 'down-right', 'down', 'down-left', 'left', 'up-left', 'up', 'up-right'];
+const RING: GazeDirection[] = ['right', 'down', 'down', 'down', 'left', 'up-left', 'up', 'up-right'];
 
 /** Where the face sits in the photo, as fractions of its size: the head turns around this point. */
 const FACE = { x: 0.5, y: 0.32 };
