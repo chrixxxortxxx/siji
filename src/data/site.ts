@@ -58,7 +58,7 @@ export const experience: Experience[] = [
     points: [
       'Assist students, faculty, and staff with technical concerns',
       'Help with hardware and software troubleshooting',
-      'Do basic network troubleshooting: Wi-Fi, LAN connections, and network printers',
+      'Troubleshoot network issues: Wi-Fi, LAN connections, and network printers',
       'Support computer maintenance and technical tasks',
     ],
   },
