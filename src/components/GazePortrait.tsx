@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useTheme } from '../lib/theme';
 
 /** One photo per direction, stored as `${basePath}/${direction}.webp`. */
 export const GAZE_DIRECTIONS = [
@@ -27,37 +26,14 @@ const DEAD_ZONE = 0.24;
 interface GazePortraitProps {
   /** Folder holding the 9 photos, e.g. "/media/gaze". */
   basePath: string;
-  /** Same 9 photos made for a dark page (light dots), used in the dark theme. */
-  darkBasePath?: string;
   alt: string;
   className?: string;
 }
 
 /** Portrait whose head turns toward the pointer by swapping between 9 photos. */
-export function GazePortrait({ basePath, darkBasePath, alt, className }: GazePortraitProps) {
+export function GazePortrait({ basePath, alt, className }: GazePortraitProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [direction, setDirection] = useState<GazeDirection>('center');
-  const directionRef = useRef(direction);
-  directionRef.current = direction;
-
-  // On a theme switch keep showing the current set until the other set's photo
-  // has loaded, so the portrait never blinks out.
-  const theme = useTheme();
-  const wanted = theme === 'dark' && darkBasePath ? darkBasePath : basePath;
-  const [shownBase, setShownBase] = useState(wanted);
-  useEffect(() => {
-    if (wanted === shownBase) return;
-    let cancelled = false;
-    const show = () => {
-      if (!cancelled) setShownBase(wanted);
-    };
-    const next = new Image();
-    next.src = `${wanted}/${directionRef.current}.webp`;
-    next.decode().then(show, show);
-    return () => {
-      cancelled = true;
-    };
-  }, [wanted, shownBase]);
 
   useEffect(() => {
     const el = ref.current;
@@ -97,7 +73,7 @@ export function GazePortrait({ basePath, darkBasePath, alt, className }: GazePor
       {GAZE_DIRECTIONS.map((d) => (
         <img
           key={d}
-          src={`${shownBase}/${d}.webp`}
+          src={`${basePath}/${d}.webp`}
           alt=""
           draggable={false}
           decoding="async"
