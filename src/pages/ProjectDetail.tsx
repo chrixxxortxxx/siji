@@ -23,10 +23,12 @@ function Section({ index, section }: { index: number; section: DetailSection }) 
         )}
         {section.code && <pre className="mono code">{section.code}</pre>}
         {section.screenshots && (
-          <div className="shots">
+          <div className={`shots${section.screenshotLayout === 'phone' ? ' shots-phone' : ''}`}>
             {section.screenshots.map((s) => (
               <figure key={s.src + s.caption}>
-                <img src={s.src} alt={s.alt} loading="lazy" />
+                <a href={s.src} target="_blank" rel="noreferrer" aria-label={`${s.caption}, open full size`}>
+                  <img src={s.src} alt={s.alt} loading="lazy" />
+                </a>
                 <figcaption className="mono">{s.caption}</figcaption>
               </figure>
             ))}

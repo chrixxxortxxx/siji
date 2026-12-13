@@ -21,6 +21,8 @@ export interface DetailSection {
   features?: string[];
   code?: string;
   screenshots?: Screenshot[];
+  /** 'phone' shows tall phone screens whole, side by side, instead of cropped tiles. */
+  screenshotLayout?: 'phone';
 }
 
 export interface ProjectDetail {
@@ -198,6 +200,18 @@ export const projects: Project[] = [
         {
           title: 'Development process',
           body: 'I started it at the beginning of October 2026. Every push to the main branch is built by GitHub Actions and published as a release with its checksums, which gave 63 releases between v1.0.5 (2 October) and v1.0.72 (11 December 2026). The security design and threat model are written up in the repository’s SECURITY.md, and the code is covered by 27 Vitest test files.',
+        },
+        {
+          title: 'Interface screenshots',
+          body: 'Screens from the Android app. People’s names and card numbers are blurred.',
+          screenshotLayout: 'phone',
+          screenshots: [
+            { src: '/media/vaultlock/account.webp', alt: 'GCash e-wallet account showing its card, balance, money in and out, and transaction history', caption: 'Account & history' },
+            { src: '/media/vaultlock/expense.webp', alt: 'Add expense screen with receipt scanning, categories and the account to pay with', caption: 'Adding an expense' },
+            { src: '/media/vaultlock/edit-account.webp', alt: 'Edit account screen with card photo, card theme colours and card network options', caption: 'Editing an account card' },
+            { src: '/media/vaultlock/password.webp', alt: 'New password entry with username, password generator, strength meter, website, tags and attachments', caption: 'New password' },
+            { src: '/media/vaultlock/note.webp', alt: 'New secure note, encrypted at rest and hidden by default when viewing', caption: 'New secure note' },
+          ],
         },
         {
           title: 'Technical challenges',
