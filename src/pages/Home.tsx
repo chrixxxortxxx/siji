@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { AvailabilityNote } from '../components/AvailabilityNote';
+import { Certifications } from '../components/Certifications';
 import { ContactForm } from '../components/ContactForm';
 import { GazePortrait } from '../components/GazePortrait';
 import { FacebookIcon, GitHubIcon, Icon } from '../components/Icon';
@@ -167,10 +168,21 @@ export function Home() {
           </div>
         </section>
 
+        <section id="certifications" className="sec">
+          <div className="wrap">
+            <div className="rv">
+              <p className="lab">04 / Certifications</p>
+              <h2 className="h2" style={{ marginBottom: 8 }}>Certifications</h2>
+              <p className="muted-sm">Click a certificate to see it full size.</p>
+            </div>
+            <Certifications />
+          </div>
+        </section>
+
         <section className="sec">
           <div className="wrap">
             <div className="rv section-bar">
-              <p className="mono section-kicker">04 — projects</p>
+              <p className="mono section-kicker">05 — projects</p>
               <Link to="/projects" className="lnk mono">
                 ALL PROJECTS <span className="arr"><Icon name="arrowRight" /></span>
               </Link>
@@ -182,7 +194,7 @@ export function Home() {
         <section id="contact" className="sec">
           <div className="wrap contact">
             <div className="rv contact-text">
-              <p className="lab">05 / Contact</p>
+              <p className="lab">06 / Contact</p>
               <h2 className="h2" style={{ marginBottom: 16 }}>Get in touch</h2>
               <p className="muted" style={{ marginBottom: 16 }}>
                 Have a project, opportunity, or technical idea? Feel free to reach out.

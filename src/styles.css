@@ -529,6 +529,26 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .shots-phone img { aspect-ratio: 540 / 1173; border-radius: 14px; }
 .shots-phone .shot-btn { border-radius: 14px; }
 
+/* ---------- Certifications (home) ---------- */
+.certs { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.cert {
+  display: flex; gap: 16px; align-items: flex-start; padding: 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: border-color .2s;
+}
+.cert:hover { border-color: var(--line-2); }
+.cert-thumb {
+  flex: none; width: 136px; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; cursor: zoom-in;
+  border: 1px solid var(--line-soft); border-radius: 8px; background: var(--soft);
+}
+.cert-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s var(--ease); }
+.cert-thumb:hover img { transform: scale(1.05); }
+.cert-thumb:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 3px; }
+.cert-body { min-width: 0; }
+.cert-body h3 { font-size: 15px; font-weight: 600; line-height: 1.35; margin: 0 0 4px; }
+.cert-meta { font-size: 12px; color: var(--ink-3); margin: 0 0 8px; }
+.cert-detail { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); margin: 0; }
+.cert-verify { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+
 /* ---------- Screenshot viewer (Lightbox.tsx) ----------
    A full-screen modal <dialog>: the dialog itself is the dark backdrop, so a
    click that lands on it (not the image or a button) closes the viewer. */
@@ -552,7 +572,7 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 }
 @keyframes lb-pop { from { opacity: 0; transform: scale(.97); } }
 .lb-caption { font-size: 12px; color: #d4d4d4; display: flex; gap: 12px; pointer-events: auto; }
-.lb-count { color: #8a8a8a; }
+.lb-count { flex: none; white-space: nowrap; color: #8a8a8a; }
 .lb-btn {
   position: absolute; width: 44px; height: 44px; border-radius: 50%; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
@@ -591,6 +611,16 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   .hero-bio { font-size: 14px; }
   .hero-meta { align-items: center; }
   .hero .avail { justify-content: center; }
+  .certs { gap: 12px; }
+  /* Title and issuer beside a small thumbnail; the description gets the card's full width below. */
+  .cert { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 14px; padding: 12px; }
+  .cert-thumb { width: 92px; grid-row: 1 / span 2; }
+  .cert-body { display: contents; }
+  .cert-body h3 { align-self: end; }
+  .cert-meta { align-self: start; margin-bottom: 0; }
+  .cert-detail, .cert-verify { grid-column: 1 / -1; }
+  .cert-detail { margin-top: 12px; }
+  .cert-verify { justify-self: start; }
   .hero-meta-row { justify-content: center; gap: 10px 18px; }
   .hero-meta-row .soc-label { display: none; } /* icon-only so email, GitHub and Facebook share a line */
   .hero-meta-row .soc .icon { width: 18px; height: 18px; }
