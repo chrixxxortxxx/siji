@@ -107,9 +107,50 @@ export function Home() {
           </div>
         </section>
 
+        <section id="experience" className="sec">
+          <div className="wrap">
+            <div className="rv">
+              <p className="lab">02 / Experience</p>
+              <h2 className="h2">Experience</h2>
+            </div>
+            <div className="xp-timeline">
+            <ol className="xp-list">
+              {experience.map((x) => (
+                <li key={x.title} className={`xp rv${x.current ? ' current' : ''}`}>
+                  <div className="xp-when">
+                    <p className="mono xp-years">
+                      <time>{x.start}</time>
+                      {x.end && (
+                        <>
+                          <span className="xp-dash" aria-hidden="true">–</span>
+                          <span className="sr-only"> to </span>
+                          <time>{x.end}</time>
+                        </>
+                      )}
+                    </p>
+                    <p className="mono xp-area">{x.area}</p>
+                  </div>
+                  <span className="xp-dot" aria-hidden="true" />
+                  <div className="xp-body">
+                    <h3>
+                      {x.title}
+                      {x.current && <span className="xp-now">Current</span>}
+                    </h3>
+                    <p className="xp-org">{x.org}</p>
+                    <ul>
+                      {x.points.map((pt) => <li key={pt}>{pt}</li>)}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            </div>
+          </div>
+        </section>
+
         <section className="sec">
           <div className="wrap rv">
-            <p className="lab">02 / Skills</p>
+            <p className="lab">03 / Skills</p>
             <h2 className="h2" style={{ marginBottom: 8 }}>Technical skills</h2>
             <p className="muted-sm">Hover a logo to pause the strip and see its name.</p>
           </div>
@@ -127,35 +168,12 @@ export function Home() {
         <section className="sec">
           <div className="wrap">
             <div className="rv section-bar">
-              <p className="mono section-kicker">03 — projects</p>
+              <p className="mono section-kicker">04 — projects</p>
               <Link to="/projects" className="lnk mono">
                 ALL PROJECTS <span className="arr"><Icon name="arrowRight" /></span>
               </Link>
             </div>
             <ProjectFan projects={featured} />
-          </div>
-        </section>
-
-        <section id="experience" className="sec">
-          <div className="wrap">
-            <div className="rv">
-              <p className="lab">04 / Experience</p>
-              <h2 className="h2">Experience</h2>
-            </div>
-            <div className="tl">
-              <div className="tl-line" />
-              {experience.map((x) => (
-                <div key={x.title} className="xp rv">
-                  <span className={`mk${x.current ? ' mk-current' : ''}`} />
-                  <p className="mono xp-period">{x.period}</p>
-                  <h3>{x.title}</h3>
-                  <p className="xp-org">{x.org}</p>
-                  <ul>
-                    {x.points.map((pt) => <li key={pt}>{pt}</li>)}
-                  </ul>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 

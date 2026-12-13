@@ -54,8 +54,7 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 @supports (animation-timeline: view()) {
   .rv { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
   .rv2 { animation: rise linear both; animation-timeline: view(); animation-range: entry 15% cover 30%; }
-  .tl-line { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
-  .mk { animation: pop linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
+  .xp-dot { animation: pop linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
   .par { animation: par linear both; animation-timeline: scroll(root); }
   .s { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
   @keyframes par { to { transform: translateY(-180px); } }
@@ -288,17 +287,61 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .fbtn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; transition: background .2s; }
 .fbtn:hover { background: var(--soft-2); }
 
-/* ---------- Home: experience ---------- */
-.tl { position: relative; }
-.tl-line { position: absolute; left: 4px; top: 12px; bottom: 12px; width: 1px; background: var(--line-2); transform-origin: top; }
-.xp { position: relative; padding: 14px 16px 14px 32px; margin-bottom: 12px; border-radius: 8px; transition: background .25s, transform .25s; }
-.xp:hover { background: var(--soft); transform: translateX(3px); }
-.mk { position: absolute; left: 0; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 1px solid var(--ink-3); }
-.mk-current { background: var(--ink); border-color: var(--ink); }
-.xp-period { font-size: 12px; color: var(--ink-2); margin: 0 0 4px; }
-.xp h3 { font-size: 17px; margin: 0 0 2px; }
+/* ---------- Home: experience ----------
+   Three columns: dates | timeline dot | details. The date column has a fixed
+   width so every year range lines up; a line joins each dot to the next. */
+.xp-timeline {
+  --when-w: 190px; --dot-col: 36px;
+  --xp-pad: 22px; --dot-top: 6px; --dot-size: 11px;
+  /* distance from an item's top edge to the centre of its dot */
+  --dot-centre: calc(var(--xp-pad) + var(--dot-top) + var(--dot-size) / 2);
+}
+.xp-list { list-style: none; margin: 0; padding: 0; }
+.xp {
+  position: relative;
+  display: grid; grid-template-columns: var(--when-w) var(--dot-col) minmax(0, 1fr);
+  grid-template-areas: 'when dot body';
+  align-items: start; padding: var(--xp-pad) 0;
+}
+.xp:not(:last-child)::after {
+  content: ''; position: absolute; width: 1px; background: var(--line-2);
+  left: calc(var(--when-w) + var(--dot-col) / 2);
+  top: var(--dot-centre); bottom: calc(-1 * var(--dot-centre));
+}
+.xp + .xp { border-top: 1px dashed var(--line); }
+.xp-when { grid-area: when; padding-top: 1px; }
+.xp-years {
+  margin: 0; font-size: 15px; font-weight: 500; color: var(--ink);
+  font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap;
+}
+.xp-dash { margin: 0 .4em; color: var(--ink-3); }
+.xp-area { margin: 4px 0 0; font-size: 11.5px; color: var(--ink-3); letter-spacing: .02em; }
+.xp-dot {
+  grid-area: dot; justify-self: center; position: relative; z-index: 1;
+  width: var(--dot-size); height: var(--dot-size); margin-top: var(--dot-top); border-radius: 50%;
+  background: #fff; border: 1.5px solid var(--ink-3);
+  transition: transform .3s var(--ease);
+}
+.xp.current .xp-dot { background: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 5px rgba(23, 23, 23, .08); }
+.xp:hover .xp-dot { transform: scale(1.25); }
+.xp-body { grid-area: body; min-width: 0; transition: transform .3s var(--ease); }
+.xp:hover .xp-body { transform: translateX(3px); }
+.xp-body h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 17px; margin: 0 0 2px; }
+.xp-now {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: #15803d; border: 1px solid #bbe5c8; background: #f2fbf5; border-radius: 999px; padding: 2px 9px;
+}
+.xp-now::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #16a34a; animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .35; } }
 .xp-org { margin: 0 0 10px; color: var(--ink-2); }
-.xp ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+.xp-body ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+.xp-body li + li { margin-top: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 
 /* ---------- Home: contact ---------- */
 .contact { display: flex; gap: 64px; flex-wrap: wrap; }
@@ -415,6 +458,16 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   .hero-actions .btn { height: 46px; justify-content: center; font-size: 15px; }
 
   .about, .contact { gap: 32px; }
+
+  /* Experience: dot column on the left, dates above each role. */
+  .xp-timeline { --dot-col: 24px; --xp-pad: 18px; --dot-top: 5px; }
+  .xp {
+    grid-template-columns: var(--dot-col) minmax(0, 1fr);
+    grid-template-areas: 'dot when' '. body';
+    row-gap: 8px;
+  }
+  .xp:not(:last-child)::after { left: calc(var(--dot-col) / 2); }
+  .xp-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
   .facts > div { grid-template-columns: 96px 1fr; }
 
   .stage { perspective: 800px; padding: 20px 0 28px; }

@@ -31,19 +31,28 @@ export const links = {
 export const emailConfigured = links.email !== undefined;
 
 export interface Experience {
-  period: string;
+  /** First year (or month and year) of the role. */
+  start: string;
+  /** Last year; leave out for a one-off engagement. */
+  end?: string;
+  /** Marks the role you're in now. */
+  current?: boolean;
+  /** Short context shown under the dates. */
+  area: string;
   title: string;
   org: string;
   points: string[];
-  current?: boolean;
 }
 
+/** Newest first. */
 export const experience: Experience[] = [
   {
-    period: '2023 – 2027 · ICT / Technical Assistance',
+    start: '2023',
+    end: '2027',
+    current: true,
+    area: 'ICT / Technical Assistance',
     title: 'Student Assistant',
     org: 'Holy Cross of Davao College',
-    current: true,
     points: [
       'Assist students, faculty, and staff with technical concerns',
       'Help with hardware and software troubleshooting',
@@ -51,7 +60,8 @@ export const experience: Experience[] = [
     ],
   },
   {
-    period: 'May 2024 · Maritime environment',
+    start: 'May 2024',
+    area: 'Maritime environment',
     title: 'Technical Assistance',
     org: 'Zuntek Pacific Development',
     points: [
@@ -61,7 +71,9 @@ export const experience: Experience[] = [
     ],
   },
   {
-    period: '2021 – 2023 · High school · ICT',
+    start: '2021',
+    end: '2023',
+    area: 'High school · ICT',
     title: 'ICT Student — 2D Animation',
     org: 'Leon Garcia Sr. National High School',
     points: [
