@@ -71,7 +71,7 @@ export const projects: Project[] = [
     statusTone: 'live',
     summary: 'Online registrar services system for certificate requests and QR-based credential verification.',
     description:
-      'Web-based online registrar services system that simplifies academic certificate requests and digital credential verification, with QR-based verification and audit history.',
+      '"CertiChain: A Web-Based Blockchain and Online Registrar Services and Academic Credential Verification System for Higher Education Institutions"',
     icon: '/media/certichain-icon.svg',
     shot: '/media/certichain.jpg',
     shotLabel: 'Live site',
