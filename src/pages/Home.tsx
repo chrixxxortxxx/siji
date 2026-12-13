@@ -57,11 +57,15 @@ export function Home() {
               problems, and documenting what I learn along the way.
             </p>
             <div className="mono hero-meta in" style={{ animationDelay: '.75s' }}>
-              <span><Icon name="mapPin" size={14} />{site.location}</span>
-              <span><Icon name="graduationCap" size={14} />{site.school}</span>
-              <a href={links.github ?? '#'} className="soc"><GitHubIcon size={15} />GitHub</a>
-              <a href={links.facebook ?? '#'} className="soc"><FacebookIcon size={15} />Facebook</a>
-              <a href={links.email ?? '#'} className="soc"><Icon name="mail" size={14} />{site.email}</a>
+              <div className="hero-meta-row">
+                <span><Icon name="mapPin" size={14} />{site.location}</span>
+                <span><Icon name="graduationCap" size={14} />{site.school}</span>
+              </div>
+              <div className="hero-meta-row">
+                <a href={links.email ?? '#'} className="soc"><Icon name="mail" size={14} />{site.email}</a>
+                <a href={links.github ?? '#'} className="soc" aria-label="GitHub"><GitHubIcon size={15} /><span className="soc-label">GitHub</span></a>
+                <a href={links.facebook ?? '#'} className="soc" aria-label="Facebook"><FacebookIcon size={15} /><span className="soc-label">Facebook</span></a>
+              </div>
             </div>
             <div className="hero-actions in" style={{ animationDelay: '.85s' }}>
               <Link to="/projects" className="btn btn-dark">
