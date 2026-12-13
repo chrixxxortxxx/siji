@@ -8,7 +8,7 @@ interface TechLogoProps {
 }
 
 /** Logos whose brand colour is black: drawn in the text colour so they stay visible in the dark theme. */
-const MONOCHROME: ReadonlySet<TechName> = new Set<TechName>(['GitHub']);
+const MONOCHROME: ReadonlySet<TechName> = new Set<TechName>(['GitHub', 'Next.js']);
 
 export function TechLogo({ name, size = 14, labelled = false }: TechLogoProps) {
   const icon = techIcons[name];

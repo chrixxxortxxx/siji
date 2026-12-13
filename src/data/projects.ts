@@ -81,7 +81,7 @@ export const projects: Project[] = [
       sections: [
         {
           title: 'Overview',
-          body: 'CertiChain is my main academic capstone project. Students request documents online, registrar staff process them, and anyone receiving a credential can verify it through a QR code.',
+          body: 'CertiChain is my main academic capstone project, built for the registrar of Holy Cross of Davao College. Students request documents online, registrar staff process them, and anyone receiving a credential can verify it through a QR code. It has five portals: student, employee, registrar head / admin, superadmin, and a public verification page that needs no login.',
         },
         {
           title: 'Objectives',
@@ -93,8 +93,7 @@ export const projects: Project[] = [
         },
         {
           title: 'Problem',
-          body: '[Describe the manual request and verification process this replaces, in your own words.]',
-          placeholder: true,
+          body: 'Requesting an official document meant dealing with the registrar in person: asking for it, following up on it and coming back to claim it, with no way to see where a request stood. And a school or employer receiving a transcript or certificate had no way to confirm it was genuine without contacting the registrar.',
         },
         {
           title: 'Main features',
@@ -113,13 +112,12 @@ export const projects: Project[] = [
         },
         {
           title: 'Technologies',
-          body: 'React and Vite on the front end, Supabase for the database, authentication and storage.',
-          code: "// example snippet slot — replace with real code\nconst { data } = await supabase\n  .from('document_requests')\n  .select('*')",
+          body: 'React and Vite on the front end, deployed on Vercel. Supabase provides the Postgres database, authentication, file storage and 12 Edge Functions (credential verification, notification emails, claim reminders and more). Access rules live in the database as row-level security policies. Below is part of the public verification function: it rate-limits each visitor, then checks the credential’s signature.',
+          code: "// supabase/functions/verify-credential/index.ts\nconst { count } = await supabaseAdmin\n  .from('credential_verification_attempts')\n  .select('attempt_id', { count: 'exact', head: true })\n  .eq('ip_address', ip)\n  .gte('created_at', windowStart)\n\nif ((count || 0) >= MAX_ATTEMPTS) {\n  return json({ rateLimited: true, message: 'Too many verification attempts. Please try again in a few minutes.' }, 429)\n}\n\nconst { data: signatureValid } = await supabaseAdmin\n  .rpc('verify_credential_signature', { p_credential_number: credentialNumber.trim() })",
         },
         {
           title: 'Development process',
-          body: '[How the team planned, designed and built it.]',
-          placeholder: true,
+          body: 'The first version (July–August 2026) was a PHP and MySQL app running on XAMPP. In late August I rebuilt it from scratch as a React single-page app on Supabase. The rebuild went through 683 commits and 71 database migrations in its first month. I wrote most of it, with one teammate contributing. The system flow, from student registration to request, verification, signing, claiming and public verification, is written up in a separate data-flow and user-roles document.',
         },
         {
           title: 'Interface screenshots',
@@ -128,9 +126,15 @@ export const projects: Project[] = [
             { src: '/media/certichain-verify.jpg', alt: 'CertiChain credential verification section', caption: 'QR / credential verification' },
           ],
         },
-        { title: 'Technical challenges', body: '[A real problem you hit and how you solved it.]', placeholder: true },
-        { title: 'Lessons learned', body: "[What you'd do differently next time.]", placeholder: true },
-        { title: 'Future improvements', body: '[Planned features not yet built.]', placeholder: true },
+        {
+          title: 'Technical challenges',
+          bullets: [
+            'Tamper-evident credentials: verification first trusted whatever row was in the database, so a credential edited directly in the database would still show as valid. Each credential now gets an HMAC-SHA256 signature when it is issued. The signing key is kept in Supabase Vault and never reaches the app, and the public verify page checks the signature on every lookup.',
+            'Abuse of the public page: anyone can verify without logging in, so the verification function allows 20 attempts per IP address every 10 minutes.',
+            'Row-level security cycles: making some document types require a purpose had to be enforced in the database, not just in the form. A plain policy check created a loop between the request and document-type policies, which Postgres rejects as infinite recursion. A small SECURITY DEFINER function reads the setting without going through those policies, which breaks the loop.',
+            'The queue display calls the next student with a sound, but browsers block audio until someone interacts with the page, so the display asks for one tap to unlock sound.',
+          ],
+        },
       ],
     },
   },
@@ -139,20 +143,81 @@ export const projects: Project[] = [
     num: '02',
     title: 'Vault Lock',
     badge: 'Personal project',
-    kind: 'Android',
-    category: 'Android Application · Personal Project',
+    kind: 'Android · Windows',
+    category: 'Mobile & Desktop Application · Personal Project',
     cats: ['mobile', 'personal'],
-    status: '[status]',
-    statusTone: 'unknown',
+    status: 'Released',
+    statusTone: 'live',
     summary: 'Offline vault for passwords, cards and notes, with expenses, calendar and tasks built in.',
     description:
-      'Offline mobile vault for passwords, cards, notes and files — with built-in expense tracking, a calendar and tasks. Encrypted on the device and auto-locks when idle.',
+      'Offline vault for passwords, cards, notes and files, with built-in expense tracking, a calendar and tasks. It runs on Android and Windows, encrypts everything on the device and locks itself when idle.',
     icon: '/media/vaultlock-icon.svg',
     shot: '/media/vaultlock.jpg',
     shotLabel: 'App screenshots',
     video: '/media/vaultlock.mp4',
-    tech: ['Kotlin', 'Android'],
+    tech: ['TypeScript', 'React', 'Electron', 'Capacitor', 'Android'],
     featured: true,
+    detail: {
+      role: 'Solo developer',
+      statusLine: 'Released · v1.0.72 (Android APK)',
+      sections: [
+        {
+          title: 'Overview',
+          body: 'Vault Lock (VaultLocks in the app) is my offline password vault. One React and TypeScript codebase runs as a Windows app (Electron) and an Android app (Capacitor). Both use the same encrypted vault file, so a backup made on a PC restores on a phone and the other way round. There is no account and no cloud, and all network access is blocked.',
+        },
+        {
+          title: 'Objectives',
+          bullets: [
+            'Keep secrets on the device only: no internet, no account, no cloud, no telemetry',
+            'Use standard, well-reviewed cryptography rather than anything home-made',
+            'Use one vault format across devices, with encrypted backups that move between them',
+          ],
+        },
+        {
+          title: 'Main features',
+          features: [
+            'Passwords, bank cards, PINs and recovery codes',
+            '13 categories, from banking and e-wallets to IDs',
+            'Encrypted file attachments',
+            'Password generator and strength meter',
+            'Expense tracking',
+            'Calendar and tasks with reminders',
+            'Bulk note import, or Share → VaultLocks on Android',
+            'Fingerprint or 4-digit PIN unlock',
+            'Auto-lock when idle or sent to the background',
+            'Duplicate finder and trash',
+            'Encrypted backups that restore on any device',
+            'Keyboard shortcuts on desktop',
+          ],
+        },
+        {
+          title: 'Technologies',
+          body: 'TypeScript and React for the interface, Electron for Windows and Capacitor for Android. The key is derived from the master password with Argon2id (64 MiB memory, 3 passes) through hash-wasm, and the vault is encrypted with AES-256-GCM. Vitest runs the security and functionality tests, and GitHub Actions builds and signs the APK on every push. This is the vault file format: everything sensitive is inside the ciphertext.',
+          code: '{\n  "format": "VAULTLOCKS", "version": 1, "kind": "vault" | "backup",\n  "createdAt": "...",\n  "kdf":    { "name": "argon2id", "memoryKiB", "iterations", "parallelism", "salt" },\n  "cipher": { "name": "aes-256-gcm", "nonce", "tag" },\n  "hint":   string | null,          // optional, user-chosen, NOT secret\n  "ciphertext": "<base64>"           // AES-256-GCM( JSON payload )\n}',
+        },
+        {
+          title: 'Development process',
+          body: 'I started it at the beginning of October 2026. Every push to the main branch is built by GitHub Actions and published as a release with its checksums, which gave 63 releases between v1.0.5 (2 October) and v1.0.72 (11 December 2026). The security design and threat model are written up in the repository’s SECURITY.md, and the code is covered by 27 Vitest test files.',
+        },
+        {
+          title: 'Technical challenges',
+          bullets: [
+            'Never lose the vault: every save writes a temporary file, syncs it to disk and then renames it, so a crash or power cut leaves either the old vault or the new one, never a half-written file.',
+            'Tamper-proof settings: the key-derivation settings, salt and hint are bound into AES-GCM’s authenticated data, so editing them (for example to weaken the key derivation) makes decryption fail. Settings read from a file are also bounds-checked, which stops downgrades and denial-of-service attacks through hostile backups.',
+            'Safe master-password change: the vault is re-encrypted with a new salt and decrypted again in memory to check it. Only then is the file replaced, so a failure at any step leaves the original untouched.',
+            'Android hardening: screenshots and the recent-apps preview are blocked, copied secrets are marked sensitive and cleared automatically, and app data is excluded from Android cloud backup.',
+          ],
+        },
+        {
+          title: 'Known limitations',
+          bullets: [
+            'JavaScript strings cannot be wiped from memory, so a revealed password lives briefly in memory. Keys and password bytes are kept in buffers that can be wiped.',
+            'The unlock-attempt limit only slows guessing in the app. Offline attacks on a copied file are left to Argon2id.',
+            'The optional password hint is stored unencrypted by design, and the app refuses hints that contain the password.',
+          ],
+        },
+      ],
+    },
   },
   {
     slug: 'findit',
@@ -162,17 +227,54 @@ export const projects: Project[] = [
     kind: 'Android',
     category: 'Android Application · School Project',
     cats: ['mobile', 'school'],
-    status: '[status]',
-    statusTone: 'unknown',
+    status: 'Completed',
+    statusTone: 'local',
     summary: 'Lost-and-found app for reporting and finding belongings around campus.',
     description:
-      'Lost-and-found app for reporting, searching and managing lost and found belongings within a school community.',
+      'Lost-and-found app for a school community: report lost or found items with photos, search the reports, chat with the finder or owner, and confirm the handover by scanning a QR code.',
     icon: '/media/findit-icon.svg',
     shot: '/media/findit.jpg',
     shotLabel: 'Concept mockup',
     video: '/media/findit.mp4',
     tech: ['Kotlin', 'Jetpack Compose', 'Firebase'],
     featured: true,
+    detail: {
+      role: 'Developer',
+      statusLine: 'Completed · class project (November 2026)',
+      sections: [
+        {
+          title: 'Overview',
+          body: 'FindIt is an Android lost-and-found app for students. Anyone who loses or finds something posts a report with a photo. Others can search the reports and message the poster in the app, and the two students confirm the handover by scanning each other’s QR code.',
+        },
+        {
+          title: 'Main features',
+          features: [
+            'Sign up and log in with a student profile',
+            'Report a lost or found item with a photo',
+            'Home feed with search',
+            'Item details with a lost / found status',
+            'My Posts: filter by lost / found and delete',
+            'In-app chat with unread counts',
+            'Contact card with the email or phone the user chose to share',
+            'QR handover verification between the two students',
+            'Profile with photo and student ID',
+          ],
+        },
+        {
+          title: 'Technologies',
+          body: 'Kotlin with Jetpack Compose (Material 3) for the interface. Firebase Authentication handles accounts, the Firebase Realtime Database stores reports, chats and verifications, and Firebase Storage keeps the photos. Coil loads images, and ZXing scans the QR codes. When a student scans the other student’s code, the app checks that it belongs to this chat and this person before it records the handover:',
+          code: '// The QR must belong to THIS chat and THIS person.\nval parts = raw.split(":")\nval valid = parts.size == 4 && parts[0] == "findit" && parts[1] == "verify" &&\n        parts[2] == chatId && parts[3] == target.otherId\nif (!valid) {\n    Toast.makeText(context, "This QR code is not for ${target.otherName}", Toast.LENGTH_LONG).show()\n    return@rememberLauncherForActivityResult\n}',
+        },
+        {
+          title: 'Technical challenges',
+          bullets: [
+            'Proving the item changed hands: each chat shows a QR code that encodes the chat and the user. Scanning a code from a different chat or a different person is rejected, and a successful scan records the verification and posts a message in the chat.',
+            'Unread messages: each user keeps a per-chat list with an unread count, so the inbox can show new messages without loading every conversation.',
+            'ZXing’s default scanner opens in landscape, so the app uses a scanner screen locked to portrait.',
+          ],
+        },
+      ],
+    },
   },
   {
     slug: 'ai-automation-platform',
@@ -192,6 +294,30 @@ export const projects: Project[] = [
     shotLabel: 'Concept mockup',
     video: '/media/ai-platform.mp4',
     tech: [],
+    detail: {
+      role: 'Concept and design',
+      statusLine: 'Concept / ongoing',
+      sections: [
+        {
+          title: 'Overview',
+          body: 'An idea I’m developing: instead of one AI tool doing everything, a team of specialised AI agents running locally that each own one step of producing social media content, coordinated by a manager agent. The preview above is the concept mockup of its content pipeline.',
+        },
+        {
+          title: 'Planned agents',
+          bullets: [
+            'Manager: splits the work into tasks and coordinates the other agents',
+            'Video editor: cuts and prepares the video content',
+            'Writer: drafts captions and copy',
+            'SEO: picks keywords and tags',
+            'Publishing: schedules and posts the finished content',
+          ],
+        },
+        {
+          title: 'Status',
+          body: 'This is still at the concept stage. No code has been published yet, so the tech stack isn’t listed.',
+        },
+      ],
+    },
   },
   {
     slug: 'ajz-signages',
@@ -210,8 +336,46 @@ export const projects: Project[] = [
     shot: '/media/ajz.jpg',
     shotLabel: 'Live preview',
     video: '/media/ajz.mp4',
-    tech: [],
+    tech: ['HTML', 'CSS', 'JavaScript'],
     live: 'https://ajzservices.vercel.app/',
+    detail: {
+      role: 'Web developer',
+      statusLine: 'Preview site · ajzservices.vercel.app',
+      sections: [
+        {
+          title: 'Overview',
+          body: 'A website for AJZ Signages Making Services, a signage and printing shop in Agdao, Davao City. It shows what the shop makes (acrylic signs, LED and neon boxes, 3D lettering, nameplates), explains how ordering works, and turns visitor interest into a WhatsApp conversation with the shop.',
+        },
+        {
+          title: 'Main features',
+          features: [
+            'Product range with starting prices',
+            'Product carousel with gallery and quote buttons',
+            '4-step ordering guide',
+            'Consultation form that hands off to WhatsApp',
+            'Gallery of finished work',
+            'Articles with tips and inspiration',
+            '“Request a Quotation” shortcut in the header',
+            'Mobile-friendly layout',
+          ],
+        },
+        {
+          title: 'Technologies',
+          body: 'A single static page in plain HTML, CSS and JavaScript, with no framework and no build step, hosted on Vercel. The consultation form builds a WhatsApp message from the visitor’s name, product and request, so every enquiry reaches the shop in a chat app it already uses.',
+        },
+        {
+          title: 'Interface screenshots',
+          screenshots: [
+            { src: '/media/ajz-products.jpg', alt: 'AJZ website products section with custom 3D lettering, neon box and nameplate cards', caption: 'Products & services' },
+            { src: '/media/ajz-order.jpg', alt: 'AJZ website 4-step ordering guide above the consultation form', caption: 'Ordering guide & consultation form' },
+          ],
+        },
+        {
+          title: 'Future improvements',
+          body: 'Add AJZ’s business WhatsApp number. The consultation form is ready, but until the number is set it shows a notice instead of opening WhatsApp.',
+        },
+      ],
+    },
   },
   {
     slug: 'nfc-business-card',
@@ -221,16 +385,70 @@ export const projects: Project[] = [
     kind: 'Web app',
     category: 'Web Application · NFC / QR',
     cats: ['web', 'business'],
-    status: '[implemented / proposed]',
-    statusTone: 'unknown',
+    status: 'Live',
+    statusTone: 'live',
     summary: 'Digital business cards shared through NFC or QR.',
     description:
-      'Digital business cards shared through NFC or QR, with contact shortcuts, social links and a card management dashboard.',
+      'Digital business cards shared through NFC or QR, with contact shortcuts, social links and a card management dashboard. A version of it is live as the calling card of AJZ Signages.',
     icon: '/media/nfc-card-icon.svg',
     shot: '/media/nfc-card.jpg',
     shotLabel: 'Concept mockup',
     video: '/media/nfc-card.mp4',
-    tech: [],
+    tech: ['Next.js', 'React', 'TypeScript', 'Supabase'],
+    live: 'https://ajz-services.vercel.app/',
+    detail: {
+      role: 'Solo developer',
+      statusLine: 'Live · AJZ calling card',
+      sections: [
+        {
+          title: 'Overview',
+          body: 'Tap an NFC card or scan its QR code, and the phone opens a digital business card with one-tap buttons to call, message, email, save the contact, open socials or maps, leave a Google review and share. No app or account is needed. I built it in three parts:',
+          bullets: [
+            'TapReview card (Next.js + Supabase): every printed card has a permanent code, so editing the profile changes what the card shows without reprinting it.',
+            'TapReview platform (React + Vite + Supabase): businesses manage their branches, NFC cards, QR codes and Google Review link and see analytics. Admins see every card on a map of the Philippines and can reassign or replace cards.',
+            'AJZ calling card: a live version for AJZ Signages, with call and save-contact buttons, Google reviews and a downloadable QR code.',
+          ],
+        },
+        {
+          title: 'Main features',
+          features: [
+            'Call, message and email with details prefilled',
+            'Copy-number fallback where calling isn’t supported',
+            'Save Contact as a vCard with photo and socials',
+            'WhatsApp, Viber and Messenger buttons',
+            'Google Maps without asking for the visitor’s location',
+            'Print-ready QR codes as large PNG or SVG',
+            'NFC taps and QR scans counted separately',
+            'Disabled, expired or replaced cards show a neutral page',
+            'Dashboard for cards, branches and analytics',
+            'Map of every card across the Philippines',
+          ],
+        },
+        {
+          title: 'Technologies',
+          body: 'The card is a Next.js (App Router) app in TypeScript on Supabase. Its API routes generate the vCard and the QR codes. The platform is React + Vite on Supabase (Postgres, Auth, row-level security), with Leaflet and OpenStreetMap for the map and Recharts for the charts. Every link a card owner enters goes through one check:',
+          code: '/**\n * URL validation and normalization for owner-configured links.\n *\n *  - Only https URLs leave this module (http is upgraded; javascript:, data:,\n *    vbscript:, file:, blob: and every other scheme are rejected).\n *  - Known platforms must point at that platform\'s own domains, so a "Facebook"\n *    button can never lead somewhere else.\n */\nexport const PLATFORMS: Record<Platform, PlatformSpec> = {\n  facebook: {\n    label: "Facebook",\n    hosts: ["facebook.com", "fb.com", "fb.me"],\n    handleUrl: (h) => `https://facebook.com/${h}`,\n  },\n  // …\n}',
+        },
+        {
+          title: 'Development process',
+          body: 'Built in October 2026. I started with the management platform, which also has a demo mode that runs entirely in the browser on sample Philippine data, so it can be tried without a database. Then came the public card, and then AJZ’s live calling card.',
+        },
+        {
+          title: 'Interface screenshots',
+          screenshots: [
+            { src: '/media/nfc-ajz-card.jpg', alt: 'AJZ Signages digital calling card on two phone screens: contact buttons, services and Google reviews', caption: 'AJZ calling card (live)' },
+          ],
+        },
+        {
+          title: 'Technical challenges',
+          bullets: [
+            'Saving contacts on every phone: social links are written into the vCard three ways (iOS social profiles, labelled URLs and a list in the notes), because some contact apps drop fields they don’t recognise.',
+            'Private analytics: only the card, event type, button and time are stored, with no IP address, device or location. Scans, taps, views and contact downloads are recorded on the server, so they can’t be faked from the page.',
+            'Cards that never need reprinting: the QR code holds a permanent card code and the profile is looked up on every scan. High error correction keeps it readable on scratched stickers and laminated table tents.',
+          ],
+        },
+      ],
+    },
   },
   {
     slug: 'doctors-appointment',
@@ -250,6 +468,46 @@ export const projects: Project[] = [
     shotLabel: 'Real screens',
     video: '/media/doctors.mp4',
     tech: ['PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS', 'Stripe'],
+    detail: {
+      role: 'Developer',
+      statusLine: 'Local build · runs on XAMPP',
+      sections: [
+        {
+          title: 'Overview',
+          body: 'An online appointment system for a dental clinic, Dr. Dental Care Center. It is built on eDoc, an open-source PHP e-channeling project by hshnudr, which provides the admin, doctor and patient portals. I extended it with the clinic’s own website, an online booking flow and the start of online payment.',
+        },
+        {
+          title: 'Main features',
+          features: [
+            'Clinic website: home, about and services pages',
+            'Online booking for patients',
+            'Admin: add, edit and remove doctors',
+            'Admin: schedule and remove doctor sessions',
+            'Doctors: view appointments and sessions',
+            'Patients: browse doctors and book sessions',
+            'Patient records and booking history',
+            'Billing page with Stripe Checkout (in progress)',
+          ],
+        },
+        {
+          title: 'What I added to eDoc',
+          bullets: [
+            'The Dr. Dental Care Center public site (home, about and services pages)',
+            'A booking page and its processing script',
+            'A billing page and a Stripe Checkout integration, installed through Composer',
+          ],
+        },
+        {
+          title: 'Technologies',
+          body: 'PHP and MySQL running on XAMPP, with HTML, CSS and JavaScript on the front end. Payments use Stripe Checkout through the stripe-php library: the server creates a checkout session and sends the patient to Stripe’s hosted payment page.',
+          code: '$checkout_session = \\Stripe\\Checkout\\Session::create([\n  "mode" => "payment",\n  "success_url" => "http://localhost/doctors-appointment-system/success.php",\n  "line_items" => [\n    // …\n  ],\n]);\n\nheader("Location: " . $checkout_session->url);',
+        },
+        {
+          title: 'Future improvements',
+          body: 'Connect Stripe Checkout to real bookings. It currently charges fixed sample items and returns to a local success page, so it is a working test of the payment flow rather than live billing.',
+        },
+      ],
+    },
   },
 ];
 
