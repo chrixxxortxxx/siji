@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { links, site } from '../data/site';
 import { FacebookIcon, GitHubIcon, Icon } from './Icon';
+import { SoundToggle } from './SoundToggle';
 import { ThemeToggle } from './ThemeToggle';
 
 interface NavItem {
@@ -49,7 +50,10 @@ export function Header() {
             </a>
           </div>
 
-          <ThemeToggle />
+          <div className="nav-tools">
+            <SoundToggle />
+            <ThemeToggle />
+          </div>
 
           <button
             type="button"

@@ -12,7 +12,7 @@ export function ThemeToggle() {
   const label = `Switch to ${next} theme`;
 
   return (
-    <button type="button" className="theme-btn" onClick={() => setTheme(next)} aria-label={label} title={label}>
+    <button type="button" className="hdr-btn" onClick={() => setTheme(next)} aria-label={label} title={label}>
       <span className="tt tt-moon">
         <Icon name="moon" size={16} />
       </span>
