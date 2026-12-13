@@ -1,4 +1,5 @@
-export type CertCategory = 'Courses' | 'Training & events';
+/** Who the certificate is from. The full page shows one row per group, so each issuer's certificates stay together. */
+export type CertGroup = 'Holy Cross of Davao College' | 'Maritime' | 'Udemy' | 'Educational tour';
 
 export interface Certification {
   title: string;
@@ -8,7 +9,7 @@ export interface Certification {
   issued: string;
   /** One of the few shown on the home page; the rest are on /certifications. */
   featured?: boolean;
-  category: CertCategory;
+  group: CertGroup;
   /** What it was for, as stated on the certificate. Shown in the viewer caption. */
   detail: string;
   /** Full-size certificate: /media/certs/<image>.webp */
@@ -29,16 +30,16 @@ export const certDate = (c: Certification) => {
 
 const LOGOS = '/media/certs/logos';
 
-/** Category order on the page. */
-export const certCategories: CertCategory[] = ['Courses', 'Training & events'];
+/** Group order on the page. */
+export const certGroups: CertGroup[] = ['Holy Cross of Davao College', 'Maritime', 'Udemy', 'Educational tour'];
 
-/** Newest first within each category. */
+/** Newest first within each group. */
 export const certifications: Certification[] = [
   {
     title: 'Information Management (CC105)',
-    issuer: 'CodeChum',
+    issuer: 'Holy Cross of Davao College · CodeChum',
     issued: '2025-05',
-    category: 'Courses',
+    group: 'Holy Cross of Davao College',
     detail: 'Course completion on the college’s CodeChum platform',
     image: 'codechum-information-management',
     featured: true,
@@ -49,7 +50,7 @@ export const certifications: Certification[] = [
     title: 'Python Development and Python Programming Fundamentals',
     issuer: 'Udemy',
     issued: '2024-06',
-    category: 'Courses',
+    group: 'Udemy',
     detail: 'MTF Institute · 3 hours',
     image: 'udemy-python',
     logo: `${LOGOS}/udemy.svg`,
@@ -59,7 +60,7 @@ export const certifications: Certification[] = [
     title: 'The Complete C Programming Course for Basic to Expert',
     issuer: 'Udemy',
     issued: '2024-06',
-    category: 'Courses',
+    group: 'Udemy',
     detail: 'Maria EduCare · 2 hours',
     image: 'udemy-c',
     logo: `${LOGOS}/udemy.svg`,
@@ -69,7 +70,7 @@ export const certifications: Certification[] = [
     title: 'React.JS Crash Course: The Complete Course for Beginners',
     issuer: 'Udemy',
     issued: '2024-06',
-    category: 'Courses',
+    group: 'Udemy',
     detail: 'Meta Brains · 2 hours',
     image: 'udemy-react',
     logo: `${LOGOS}/udemy.svg`,
@@ -79,7 +80,7 @@ export const certifications: Certification[] = [
     title: 'Educational Tour in Cebu and Bohol',
     issuer: 'World of Adventures Travel and Tours',
     issued: '2025-11',
-    category: 'Training & events',
+    group: 'Educational tour',
     detail:
       'Company visits to Worldtech Information Solutions, Rivan IT Cebu, Mata Technologies, CodeChum and Bohol’s Telephone and Radio System Integrated Emergency Response',
     image: 'edu-tour-cebu-bohol',
@@ -88,9 +89,9 @@ export const certifications: Certification[] = [
   },
   {
     title: 'Full Mission Bridge Simulator System installation',
-    issuer: 'Holy Cross of Davao College · DMU SIM',
+    issuer: 'HCDC College of Maritime Education · DMU SIM',
     issued: '2025-08',
-    category: 'Training & events',
+    group: 'Maritime',
     detail: 'Took part in installing the VDragon 5000 ship-handling, ECDIS radar and SmartLoad cargo simulators',
     image: 'dmu-bridge-simulator',
     featured: true,

@@ -6,8 +6,8 @@ export function Certifications() {
     <main className="wrap certs-page">
       <h1 className="mono page-title">certifications</h1>
       <p className="muted page-intro">
-        Courses, trainings and school events I've completed. Click a card to view the certificate; the Udemy and CodeChum
-        ones can also be verified at the source.
+        Courses, trainings and school events I've completed, grouped by who issued them. Click a card to view the
+        certificate; the Udemy and CodeChum ones can also be verified at the source.
       </p>
       <CertWall certs={certifications} grouped />
     </main>

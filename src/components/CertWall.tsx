@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { certCategories, certDate, certImage, certYear, type Certification } from '../data/certifications';
+import { certDate, certGroups, certImage, certYear, type Certification } from '../data/certifications';
 import type { Screenshot } from '../data/projects';
 import { Icon } from './Icon';
 import { Lightbox } from './Lightbox';
@@ -21,7 +21,7 @@ const tilt = (i: number) => {
 
 interface CertWallProps {
   certs: Certification[];
-  /** Split into rows under category labels (the full page); otherwise one plain grid (home). */
+  /** Split into rows under issuer labels (the full page); otherwise one plain grid (home). */
   grouped?: boolean;
   /** A short row centred on the page (home), instead of the left-aligned grid. */
   centered?: boolean;
@@ -35,7 +35,7 @@ export function CertWall({ certs, grouped = false, centered = false }: CertWallP
   const [open, setOpen] = useState<number | null>(null);
 
   const groups = grouped
-    ? certCategories.map((name) => ({ name, items: certs.filter((c) => c.category === name) })).filter((g) => g.items.length)
+    ? certGroups.map((name) => ({ name, items: certs.filter((c) => c.group === name) })).filter((g) => g.items.length)
     : [{ name: null, items: certs }];
   // Viewer order matches reading order, so its arrows step through the cards as laid out.
   const ordered = groups.flatMap((g) => g.items);
@@ -69,7 +69,7 @@ export function CertWall({ certs, grouped = false, centered = false }: CertWallP
                       <Icon name="eye" size={11} /> View
                     </span>
                     {c.verifyUrl && (
-                      <a className="cert-verify" href={c.verifyUrl} target="_blank" rel="noreferrer" aria-label={`Verify ${c.title} on ${c.issuer}`}>
+                      <a className="cert-verify" href={c.verifyUrl} target="_blank" rel="noreferrer" aria-label={`Verify ${c.title} with the issuer`}>
                         Verify <Icon name="arrowUpRight" size={11} />
                       </a>
                     )}
