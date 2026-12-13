@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { links, site } from '../data/site';
-import { GitHubIcon, Icon, LinkedInIcon } from './Icon';
+import { FacebookIcon, GitHubIcon, Icon } from './Icon';
 
 interface NavItem {
   label: string;
@@ -42,8 +42,8 @@ export function Header() {
           <a href={links.github ?? '#'} aria-label="GitHub" className="soc">
             <GitHubIcon />
           </a>
-          <a href={links.linkedin ?? '#'} aria-label="LinkedIn" className="soc">
-            <LinkedInIcon />
+          <a href={links.facebook ?? '#'} aria-label="Facebook" className="soc">
+            <FacebookIcon />
           </a>
         </div>
 

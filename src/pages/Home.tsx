@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ContactForm } from '../components/ContactForm';
 import { GazePortrait } from '../components/GazePortrait';
-import { GitHubIcon, Icon, LinkedInIcon } from '../components/Icon';
+import { FacebookIcon, GitHubIcon, Icon } from '../components/Icon';
 import { ProjectFan } from '../components/ProjectFan';
 import { SkillsStrip } from '../components/SkillsStrip';
 import { projects } from '../data/projects';
@@ -60,7 +60,7 @@ export function Home() {
               <span><Icon name="mapPin" size={14} />{site.location}</span>
               <span><Icon name="graduationCap" size={14} />{site.school}</span>
               <a href={links.github ?? '#'} className="soc"><GitHubIcon size={15} />GitHub</a>
-              <a href={links.linkedin ?? '#'} className="soc"><LinkedInIcon size={15} />LinkedIn</a>
+              <a href={links.facebook ?? '#'} className="soc"><FacebookIcon size={15} />Facebook</a>
               <a href={links.email ?? '#'} className="soc"><Icon name="mail" size={14} />{site.email}</a>
             </div>
             <div className="hero-actions in" style={{ animationDelay: '.85s' }}>
@@ -166,7 +166,7 @@ export function Home() {
               <ul className="mono contact-list">
                 <li className="rv2"><a href={links.email ?? '#'} className="soc">email&nbsp;&nbsp;&nbsp;&nbsp;{site.email}</a></li>
                 <li className="rv2"><a href={links.github ?? '#'} className="soc">github&nbsp;&nbsp;&nbsp;github.com/{site.githubUser}</a></li>
-                <li className="rv2"><a href={links.linkedin ?? '#'} className="soc">linkedin linkedin.com/in/{site.linkedinUser}</a></li>
+                <li className="rv2"><a href={links.facebook ?? '#'} className="soc">facebook facebook.com/{site.facebookUser}</a></li>
                 <li className="rv2">location {site.location}</li>
               </ul>
             </div>

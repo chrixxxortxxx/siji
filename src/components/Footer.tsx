@@ -13,7 +13,7 @@ export function Footer() {
           <Link to="/#about" className="nl">About</Link>
           <Link to="/projects" className="nl">Projects</Link>
           <a href={links.github ?? '#'} className="nl">GitHub</a>
-          <a href={links.linkedin ?? '#'} className="nl">LinkedIn</a>
+          <a href={links.facebook ?? '#'} className="nl">Facebook</a>
           <span>© {new Date().getFullYear()}</span>
         </div>
       </div>

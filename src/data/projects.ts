@@ -76,7 +76,7 @@ export const projects: Project[] = [
     live: 'https://onlineregistrar.vercel.app/',
     featured: true,
     detail: {
-      role: '[Your role on the team]',
+      role: 'Full-stack Developer',
       statusLine: 'Live · onlineregistrar.vercel.app',
       sections: [
         {
