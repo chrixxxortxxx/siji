@@ -1,7 +1,8 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { emailConfigured, links, site } from '../data/site';
-import { budgetOptions, services } from '../data/services';
-import { saveContactMessage, supabase } from '../lib/supabase';
+import { budgetOptions } from '../data/consulting';
+import { sendInquiry } from '../lib/consulting';
+import { supabase } from '../lib/supabase';
 import { Icon } from './Icon';
 
 interface Fields {
@@ -21,11 +22,10 @@ const EMPTY: Fields = { name: '', email: '', org: '', service: '', budget: '', t
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 /**
- * Service inquiry. It goes into the same Supabase table as the contact form:
- * the service in the subject, and the other answers above the details in the message.
+ * Consulting inquiry, saved to Supabase (consulting_inquiries) and read at /admin.
  * Without Supabase it opens the visitor's mail app instead.
  */
-export function InquiryForm() {
+export function InquiryForm({ services }: { services: string[] }) {
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [status, setStatus] = useState<Status>('idle');
   const canSend = supabase !== null || emailConfigured;
@@ -43,7 +43,27 @@ export function InquiryForm() {
       return;
     }
 
-    const subject = `Service inquiry: ${fields.service}`.slice(0, 200);
+    if (supabase) {
+      setStatus('sending');
+      try {
+        await sendInquiry({
+          name: fields.name.trim(),
+          email: fields.email.trim(),
+          organization: fields.org.trim(),
+          service: fields.service,
+          budget: fields.budget,
+          timeline: fields.timeline.trim(),
+          details: fields.details.trim(),
+        });
+        setFields(EMPTY);
+        setStatus('sent');
+      } catch {
+        setStatus('error');
+      }
+      return;
+    }
+
+    const subject = `Consulting inquiry: ${fields.service}`;
     const facts = [
       ['Service', fields.service],
       ['Organization', fields.org],
@@ -53,19 +73,7 @@ export function InquiryForm() {
       .filter(([, v]) => v)
       .map(([k, v]) => `${k}: ${v}`)
       .join('\n');
-    const message = `${facts}\n\n${fields.details}`.slice(0, 5000);
-
-    if (supabase) {
-      setStatus('sending');
-      try {
-        await saveContactMessage({ name: fields.name, email: fields.email, subject, message });
-        setFields(EMPTY);
-        setStatus('sent');
-      } catch {
-        setStatus('error');
-      }
-      return;
-    }
+    const message = `${facts}\n\n${fields.details}`;
 
     if (emailConfigured) {
       const body = `${message}\n\n— ${fields.name} (${fields.email})`;
@@ -89,7 +97,7 @@ export function InquiryForm() {
     <section id="inquiry" className="inq rv">
       <div className="inq-head">
         <div>
-          <p className="mono inq-kicker">Service inquiry</p>
+          <p className="mono inq-kicker">Consulting inquiry</p>
           <h2 className="mono inq-title">tell me about it</h2>
           <p className="inq-lede">
             Tell me what you need and I'll reply by email with next steps. Details like the device, the problem or the pages
@@ -130,8 +138,8 @@ export function InquiryForm() {
             <option value="" disabled>
               Choose one
             </option>
-            {services.map((s) => (
-              <option key={s.title}>{s.title}</option>
+            {services.map((title) => (
+              <option key={title}>{title}</option>
             ))}
             <option>Something else</option>
           </select>

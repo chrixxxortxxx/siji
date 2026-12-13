@@ -23,7 +23,7 @@ export const NAV: NavItem[] = [
   { label: 'Skills', to: '/#skills', section: 'skills', sidebarOnly: true },
   { label: 'Certifications', to: '/certifications', section: 'certifications', page: '/certifications' },
   { label: 'Projects', to: '/projects', section: 'projects', page: '/projects' },
-  { label: 'Services', to: '/services', section: 'services', page: '/services', icon: 'briefcase' },
+  { label: 'Consulting', to: '/consulting', section: 'consulting', page: '/consulting', icon: 'briefcase' },
   { label: 'Contact', to: '/#contact', section: 'contact' },
 ];
 
