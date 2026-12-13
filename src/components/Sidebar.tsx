@@ -45,8 +45,21 @@ export function Sidebar() {
         )}
       </ul>
 
+      <ul className="side-group" aria-label="More">
+        {NAV.filter((item) => item.icon).map((item) => {
+          const on = item.label === current;
+          return (
+            <li key={item.label}>
+              <Link to={item.to} className={`mono side-link${on ? ' on' : ''}`} aria-current={on ? 'page' : undefined}>
+                <Icon name={item.icon!} size={14} /> {item.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+
       <nav aria-label="Main" className="side-group side-nav">
-        {NAV.map((item) => {
+        {NAV.filter((item) => !item.icon).map((item) => {
           const on = item.label === current;
           return (
             <Link

@@ -163,8 +163,10 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .nav-sep { width: 1px; height: 18px; background: var(--line); }
 .nav-end { display: flex; align-items: center; gap: 22px; }
 .nav-tools { display: flex; gap: 8px; }
-/* Six links plus icons: tighten the spacing on narrow desktops / tablets so the bar still fits on one line. */
+/* Seven links plus icons: tighten the spacing on narrow desktops / tablets so the bar still fits on one line,
+   and below 900px drop the GitHub / Facebook icons (they're in the hero and footer too). */
 @media (max-width: 1000px) { .nav-links { gap: 16px; } .nav-end { gap: 14px; } }
+@media (max-width: 900px) { .nav-links .nav-sep, .nav-links .soc { display: none; } }
 
 /* Header icon buttons (sound, theme). */
 .hdr-btn {
@@ -219,6 +221,7 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .side-link { gap: 10px; }
 .side-link .icon { color: var(--ink-3); transition: color .2s; }
 .side-link:hover, .side-page:hover, .side-link:hover .icon { color: var(--ink); }
+.side-link.on, .side-link.on .icon { color: var(--ink); font-weight: 500; }
 /* The current page / section: brighter, with an arrow sliding in before it. */
 .side-arr { width: 0; margin-right: 0; opacity: 0; transform: translateX(-6px); transition: width .3s var(--ease), margin .3s var(--ease), opacity .2s, transform .3s var(--ease); }
 .side-page.on { color: var(--ink); font-weight: 500; }
@@ -242,6 +245,55 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   .side-foot { padding-top: 16px; gap: 12px; }
   .side-tools { padding-top: 12px; }
 }
+
+/* ---------- Services page ---------- */
+.services-page { padding-top: 64px; padding-bottom: 96px; }
+.svc-where { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.svc {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 24px;
+  background: var(--surface); border: 1px solid var(--line);
+  transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+.svc:hover { transform: translateY(-4px); border-color: var(--line-2); box-shadow: 0 16px 44px -20px rgba(0, 0, 0, .28); }
+/* Dotted corner, top right, fading out toward the card's middle. */
+.svc-dots {
+  position: absolute; top: 0; right: 0; width: 96px; height: 96px; pointer-events: none; opacity: .5; transition: opacity .3s;
+  background-image: radial-gradient(rgb(var(--deco) / .35) 1px, transparent 1.4px); background-size: 6px 6px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000, transparent 72%); mask-image: radial-gradient(circle at 100% 0, #000, transparent 72%);
+}
+.svc:hover .svc-dots { opacity: .8; }
+/* The service's icon, large and faint, behind the bottom-right corner. */
+.svc-bg { position: absolute; right: -16px; bottom: -20px; color: rgb(var(--deco) / .07); pointer-events: none; transition: transform .4s var(--ease), color .3s; }
+.svc:hover .svc-bg { transform: rotate(-6deg); color: rgb(var(--deco) / .12); }
+.svc-body { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
+.svc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.svc-title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
+.svc-price { flex: none; white-space: nowrap; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); font-size: 11px; color: var(--ink); }
+.svc-sum { flex: 1; margin: 10px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.svc-points { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line-soft); display: grid; gap: 8px; }
+.svc-points li { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); }
+.svc-points .icon { color: var(--ink); vertical-align: 0; }
+.svc-more { margin: 20px 0 0; font-size: 13px; color: var(--ink-3); }
+
+.inq { margin-top: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.inq-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 24px 32px; background: var(--soft); border-bottom: 1px solid var(--line); }
+.inq-kicker { margin: 0; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
+.inq-title { margin: 8px 0 0; font-size: 18px; font-weight: 500; line-height: 1; letter-spacing: -.01em; }
+.inq-lede { margin: 12px 0 0; max-width: 560px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.inq-icon { margin-top: 4px; color: var(--line-2); }
+.inq-form { padding: 28px 32px 32px; gap: 20px; }
+.contact-form select {
+  font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; width: 100%;
+  color: var(--ink); background: var(--surface); transition: border-color .2s, box-shadow .2s;
+}
+.contact-form select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgb(var(--deco) / .1); }
+.contact-form select:invalid, .contact-form select.is-empty { color: var(--ink-3); }
+.contact-form option { color: var(--ink); }
+.req { color: var(--err); }
+.inq-alt { margin-left: auto; }
+/* Honeypot: off-screen for people, still in the form for bots. */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 32px 0; background: var(--bg); position: relative; z-index: 1; }
@@ -726,7 +778,13 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   .contact-form { grid-template-columns: 1fr; }
   .contact-form .btn { width: 100%; justify-content: center; height: 46px; }
 
-  .projects-page, .certs-page { padding-top: 40px; }
+  .projects-page, .certs-page, .services-page { padding-top: 40px; }
+  .svc-grid { grid-template-columns: 1fr; gap: 14px; }
+  .svc { padding: 20px; }
+  .inq-head { padding: 20px; }
+  .inq-icon { display: none; }
+  .inq-form { padding: 20px; }
+  .inq-alt { margin-left: 0; }
   .card { padding: 20px; }
   .card-grid { grid-template-columns: 1fr; gap: 14px; }
 

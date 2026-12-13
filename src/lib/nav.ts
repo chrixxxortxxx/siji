@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import type { IconName } from '../components/Icon';
 
 export interface NavItem {
   label: string;
@@ -10,9 +11,11 @@ export interface NavItem {
   page?: string;
   /** Left out of the tablet top bar, which has less room than the sidebar and the mobile menu. */
   sidebarOnly?: boolean;
+  /** A page of its own rather than a home section: the sidebar lists it near the top, with this icon. */
+  icon?: IconName;
 }
 
-/** In the home page's order, so the sidebar's marker moves down the list as you scroll down. */
+/** In the home page's order, so the sidebar's marker moves down the list as you scroll down. Contact stays last. */
 export const NAV: NavItem[] = [
   { label: 'Home', to: '/', section: 'home' },
   { label: 'About', to: '/#about', section: 'about' },
@@ -20,6 +23,7 @@ export const NAV: NavItem[] = [
   { label: 'Skills', to: '/#skills', section: 'skills', sidebarOnly: true },
   { label: 'Certifications', to: '/certifications', section: 'certifications', page: '/certifications' },
   { label: 'Projects', to: '/projects', section: 'projects', page: '/projects' },
+  { label: 'Services', to: '/services', section: 'services', page: '/services', icon: 'briefcase' },
   { label: 'Contact', to: '/#contact', section: 'contact' },
 ];
 

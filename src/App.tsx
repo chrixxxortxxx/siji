@@ -8,6 +8,7 @@ import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
 import { ProjectDetail } from './pages/ProjectDetail';
 import { Projects } from './pages/Projects';
+import { Services } from './pages/Services';
 
 export function App() {
   const { pathname } = useLocation();
@@ -21,6 +22,7 @@ export function App() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/certifications" element={<Certifications />} />
+        <Route path="/services" element={<Services />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       {pathname === '/' && <Footer />}
