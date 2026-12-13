@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 /** One photo per direction, stored as `${basePath}/${direction}.webp`. */
 export const GAZE_DIRECTIONS = [
@@ -26,12 +26,17 @@ const DEAD_ZONE = 0.24;
 interface GazePortraitProps {
   /** Folder holding the 9 photos, e.g. "/media/gaze". */
   basePath: string;
+  /**
+   * Folder of matching silhouettes (white, same names). The dark theme uses them
+   * to put a light backing behind the person only, so the black dots stay visible.
+   */
+  maskPath?: string;
   alt: string;
   className?: string;
 }
 
 /** Portrait whose head turns toward the pointer by swapping between 9 photos. */
-export function GazePortrait({ basePath, alt, className }: GazePortraitProps) {
+export function GazePortrait({ basePath, maskPath, alt, className }: GazePortraitProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [direction, setDirection] = useState<GazeDirection>('center');
 
@@ -78,6 +83,7 @@ export function GazePortrait({ basePath, alt, className }: GazePortraitProps) {
           draggable={false}
           decoding="async"
           className={d === direction ? 'on' : undefined}
+          style={maskPath ? ({ '--silhouette': `url("${maskPath}/${d}.webp")` } as CSSProperties) : undefined}
         />
       ))}
     </div>

@@ -12,6 +12,8 @@ export const site = {
   photo: '/media/profile.jpg',
   /** Folder of 9 head-turn photos (center, up, up-right, …) used by the hero portrait. */
   gazePhotos: '/media/gaze',
+  /** Matching silhouettes for the dark theme's light backing. */
+  gazeMasks: '/media/gaze/mask',
 
   email: 'ceejayortouste@gmail.com',
   githubUser: 'chrixxxortxxx',
