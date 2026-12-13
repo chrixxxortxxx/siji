@@ -505,14 +505,54 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .shots figure { margin: 0; }
 .shots img { display: block; width: 100%; aspect-ratio: 1024 / 992; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; }
 .shots figcaption { font-size: 11px; color: var(--ink-3); margin-top: 6px; }
-.shots a { display: block; border-radius: 8px; transition: transform .3s var(--ease); }
-.shots a:hover { transform: translateY(-2px); }
-.shots a:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 3px; }
+.shot-btn {
+  display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 8px;
+  cursor: zoom-in; transition: transform .3s var(--ease);
+}
+.shot-btn:hover { transform: translateY(-2px); }
+.shot-btn:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 3px; }
 .s p + .shots { margin-top: 16px; }
 /* Phone screens: shown whole, five across on desktop. */
 .shots-phone { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; }
 .shots-phone img { aspect-ratio: 540 / 1173; border-radius: 14px; }
-.shots-phone a { border-radius: 14px; }
+.shots-phone .shot-btn { border-radius: 14px; }
+
+/* ---------- Screenshot viewer (Lightbox.tsx) ----------
+   A full-screen modal <dialog>: the dialog itself is the dark backdrop, so a
+   click that lands on it (not the image or a button) closes the viewer. */
+.lightbox {
+  position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 56px 72px 24px; border: 0; background: rgba(10, 10, 10, .9); color: #fff;
+  touch-action: pan-y pinch-zoom; overscroll-behavior: contain;
+}
+.lightbox[open] { display: grid; place-items: center; animation: lb-in .25s ease both; }
+.lightbox::backdrop { background: transparent; }
+@keyframes lb-in { from { opacity: 0; } }
+.lb-figure {
+  margin: 0; max-width: 100%; max-height: 100%; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  pointer-events: none; /* clicks beside the image reach the dialog and close it */
+}
+.lb-img {
+  display: block; max-width: min(100%, 1100px); max-height: calc(100dvh - 140px); width: auto; height: auto;
+  object-fit: contain; border-radius: 10px; background: #111; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8);
+  pointer-events: auto; user-select: none; animation: lb-pop .3s var(--ease) both;
+}
+@keyframes lb-pop { from { opacity: 0; transform: scale(.97); } }
+.lb-caption { font-size: 12px; color: #d4d4d4; display: flex; gap: 12px; pointer-events: auto; }
+.lb-count { color: #8a8a8a; }
+.lb-btn {
+  position: absolute; width: 44px; height: 44px; border-radius: 50%; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .08); color: #fff;
+  cursor: pointer; transition: background .2s, border-color .2s;
+}
+.lb-btn:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .35); }
+.lb-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.lb-btn .icon { vertical-align: 0; }
+.lb-close { top: 12px; right: 12px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
 .detail-nav { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 8px; font-size: 14px; }
 .detail-nav .back { color: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; }
 
@@ -575,6 +615,11 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   .s { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .features, .shots { grid-template-columns: 1fr; }
   .shots.shots-phone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lightbox { padding: 60px 12px 84px; }
+  .lb-img { max-height: calc(100dvh - 180px); }
+  .lb-prev, .lb-next { top: auto; bottom: 20px; transform: none; }
+  .lb-prev { left: calc(50% - 56px); }
+  .lb-next { right: calc(50% - 56px); }
   .detail-nav { flex-direction: column; }
 }
 

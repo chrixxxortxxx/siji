@@ -1,10 +1,25 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Icon } from '../components/Icon';
+import { Lightbox } from '../components/Lightbox';
 import { TechList } from '../components/TechLogo';
-import { findProject, projects, type DetailSection } from '../data/projects';
+import { findProject, projects, type DetailSection, type Screenshot } from '../data/projects';
 import { NotFound } from './NotFound';
 
-function Section({ index, section }: { index: number; section: DetailSection }) {
+interface Viewer {
+  shots: Screenshot[];
+  index: number;
+}
+
+function Section({
+  index,
+  section,
+  onOpen,
+}: {
+  index: number;
+  section: DetailSection;
+  onOpen: (shots: Screenshot[], index: number) => void;
+}) {
   return (
     <section className="s">
       <span className="mono s-num">{String(index + 1).padStart(2, '0')}</span>
@@ -24,11 +39,11 @@ function Section({ index, section }: { index: number; section: DetailSection }) 
         {section.code && <pre className="mono code">{section.code}</pre>}
         {section.screenshots && (
           <div className={`shots${section.screenshotLayout === 'phone' ? ' shots-phone' : ''}`}>
-            {section.screenshots.map((s) => (
+            {section.screenshots.map((s, i, all) => (
               <figure key={s.src + s.caption}>
-                <a href={s.src} target="_blank" rel="noreferrer" aria-label={`${s.caption}, open full size`}>
+                <button type="button" className="shot-btn" onClick={() => onOpen(all, i)} aria-label={`View ${s.caption} full size`}>
                   <img src={s.src} alt={s.alt} loading="lazy" />
-                </a>
+                </button>
                 <figcaption className="mono">{s.caption}</figcaption>
               </figure>
             ))}
@@ -41,6 +56,7 @@ function Section({ index, section }: { index: number; section: DetailSection }) 
 
 export function ProjectDetail() {
   const { slug } = useParams();
+  const [viewer, setViewer] = useState<Viewer | null>(null);
   const project = findProject(slug);
   if (!project) return <NotFound />;
 
@@ -93,7 +109,9 @@ export function ProjectDetail() {
 
       <div className="detail-body">
         {detail ? (
-          detail.sections.map((s, i) => <Section key={s.title} index={i} section={s} />)
+          detail.sections.map((s, i) => (
+            <Section key={s.title} index={i} section={s} onOpen={(shots, index) => setViewer({ shots, index })} />
+          ))
         ) : (
           <section className="s">
             <span className="mono s-num">01</span>
@@ -114,6 +132,15 @@ export function ProjectDetail() {
           <span className="arr"><Icon name="arrowRight" /></span>
         </Link>
       </nav>
+
+      {viewer && (
+        <Lightbox
+          shots={viewer.shots}
+          index={viewer.index}
+          onIndex={(index) => setViewer({ ...viewer, index })}
+          onClose={() => setViewer(null)}
+        />
+      )}
     </main>
   );
 }
