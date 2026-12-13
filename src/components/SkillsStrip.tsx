@@ -11,7 +11,7 @@ function Lane({ names, far, duration }: { names: TechName[]; far?: boolean; dura
     <div className={`lane${far ? ' far' : ''}`}>
       <div className="track" style={{ animationDuration: `${duration}s` }}>
         {cells.map(({ n, i, key }) => (
-          <div key={key} className="cell" style={{ animationDelay: `${-((i * 0.75) % 6)}s` } as CSSProperties}>
+          <div key={key} className="cell" data-hover-sound style={{ animationDelay: `${-((i * 0.75) % 6)}s` } as CSSProperties}>
             <div className="tile">
               <TechLogo name={n} size={34} labelled />
             </div>

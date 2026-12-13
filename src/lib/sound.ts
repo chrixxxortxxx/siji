@@ -3,7 +3,8 @@ import { useSyncExternalStore } from 'react';
 /**
  * Interface sounds, synthesised with the Web Audio API (no audio files to load):
  *  - a click on every press, anywhere on the page;
- *  - a soft tick when the mouse moves onto something you can click or type in.
+ *  - a soft tick when the mouse moves onto something you can click or type in,
+ *    or onto an element marked with data-hover-sound.
  *
  * Browsers keep a page silent until the visitor presses something, so the
  * audio engine starts on the first press and hover ticks begin after that.
@@ -130,7 +131,8 @@ function play(sound: Sound) {
 
 // ---------- Page listeners ----------
 
-const CLICKABLE = 'a[href], button, input, select, textarea, summary, [role="button"]';
+/** What ticks on hover: anything clickable, plus elements that opt in (e.g. the skill tiles, which react to hover). */
+const HOVER_TARGETS = 'a[href], button, input, select, textarea, summary, [role="button"], [data-hover-sound]';
 let installed = false;
 
 export function installUiSounds() {
@@ -167,12 +169,12 @@ export function installUiSounds() {
     opts,
   );
 
-  // Hover: tick once when the mouse moves onto something clickable, not again while it moves around inside it.
+  // Hover: tick once when the mouse moves onto a target, not again while it moves around inside it.
   document.addEventListener(
     'pointerover',
     (e) => {
       if (e.pointerType !== 'mouse') return;
-      const target = e.target instanceof Element ? e.target.closest(CLICKABLE) : null;
+      const target = e.target instanceof Element ? e.target.closest(HOVER_TARGETS) : null;
       if (target === hovered) return;
       hovered = target;
       const now = performance.now();
