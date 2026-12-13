@@ -8,8 +8,8 @@ export type GazeDirection = (typeof GAZE_DIRECTIONS)[number];
 /**
  * Pose for each of the 8 directions around the face, clockwise from "right",
  * 45° apart (screen y points down), so every direction gets its own photo.
- * (down-left / down-right are the "down" photo with the face turned sideways
- * by a warp, since the AI image tool couldn't generate them.)
+ * (down-left / down-right are the "left" / "right" photos with the head tipped
+ * down by a warp, since the AI image tool couldn't generate them.)
  */
 const RING: GazeDirection[] = ['right', 'down-right', 'down', 'down-left', 'left', 'up-left', 'up', 'up-right'];
 
