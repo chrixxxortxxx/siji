@@ -8,6 +8,8 @@ export interface Screenshot {
   src: string;
   alt: string;
   caption: string;
+  /** Optional second, quieter caption line in the viewer. */
+  note?: string;
 }
 
 export interface DetailSection {

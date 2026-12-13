@@ -75,7 +75,10 @@ export function Lightbox({ shots, index, onIndex, onClose }: LightboxProps) {
       <figure className="lb-figure">
         <img key={shot.src} src={shot.src} alt={shot.alt} className="lb-img" draggable={false} />
         <figcaption className="mono lb-caption">
-          {shot.caption}
+          <span className="lb-text">
+            {shot.caption}
+            {shot.note && <span className="lb-note">{shot.note}</span>}
+          </span>
           {many && <span className="lb-count">{index + 1} / {shots.length}</span>}
         </figcaption>
       </figure>

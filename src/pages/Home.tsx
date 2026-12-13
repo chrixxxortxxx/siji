@@ -173,7 +173,7 @@ export function Home() {
             <div className="rv">
               <p className="lab">04 / Certifications</p>
               <h2 className="h2" style={{ marginBottom: 8 }}>Certifications</h2>
-              <p className="muted-sm">Click a certificate to see it full size.</p>
+              <p className="muted-sm cert-intro">Courses, trainings and school events. Click a card to view the certificate.</p>
             </div>
             <Certifications />
           </div>

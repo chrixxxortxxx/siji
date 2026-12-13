@@ -529,25 +529,50 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .shots-phone img { aspect-ratio: 540 / 1173; border-radius: 14px; }
 .shots-phone .shot-btn { border-radius: 14px; }
 
-/* ---------- Certifications (home) ---------- */
-.certs { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
-.cert {
-  display: flex; gap: 16px; align-items: flex-start; padding: 14px;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: border-color .2s;
+/* ---------- Certifications (home) ----------
+   A wall of small cards, slightly tilted and overlapping like pinned notes;
+   a card straightens and lifts on hover. The whole card opens the certificate. */
+.cert-intro { max-width: 560px; }
+.cert-wall { margin-top: 40px; display: flex; flex-direction: column; gap: 48px; }
+.cert-group { margin: 0 0 22px; font-size: 11px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); }
+.cert-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14px; }
+.cert-card {
+  position: relative; margin: -6px; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 20px 14px; border-radius: 12px; background: linear-gradient(var(--soft), var(--surface));
+  box-shadow: 0 8px 22px -14px rgb(10 10 10 / .3), 0 1px 0 rgb(10 10 10 / .04);
+  transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px));
+  transition: transform .35s var(--ease), box-shadow .35s ease;
 }
-.cert:hover { border-color: var(--line-2); }
-.cert-thumb {
-  flex: none; width: 136px; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; cursor: zoom-in;
-  border: 1px solid var(--line-soft); border-radius: 8px; background: var(--soft);
+.cert-card::before {
+  content: ''; position: absolute; inset: 6px; border: 1px solid var(--line); border-radius: 8px;
+  pointer-events: none; transition: border-color .2s;
 }
-.cert-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s var(--ease); }
-.cert-thumb:hover img { transform: scale(1.05); }
-.cert-thumb:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 3px; }
-.cert-body { min-width: 0; }
-.cert-body h3 { font-size: 15px; font-weight: 600; line-height: 1.35; margin: 0 0 4px; }
-.cert-meta { font-size: 12px; color: var(--ink-3); margin: 0 0 8px; }
-.cert-detail { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); margin: 0; }
-.cert-verify { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+.cert-card:hover, .cert-card:focus-within {
+  z-index: 2; transform: rotate(0deg) translateY(-8px) scale(1.05); box-shadow: 0 26px 46px -22px rgb(10 10 10 / .45);
+}
+.cert-card:hover::before { border-color: var(--line-2); }
+.cert-logo { width: 36px; height: 36px; padding: 3px; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.cert-title { margin: 12px 0 0; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.cert-open { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-align: inherit; cursor: zoom-in; }
+/* Stretch the button over the whole card. */
+.cert-open::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.cert-open:focus-visible { outline: none; }
+.cert-open:focus-visible::after { outline: 2px solid var(--link-hover); outline-offset: 2px; }
+.cert-issuer { margin: 5px 0 0; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.cert-actions {
+  margin-top: auto; padding-top: 14px; display: flex; gap: 14px;
+  font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); transition: color .2s;
+}
+.cert-actions > * { display: inline-flex; align-items: center; gap: 5px; }
+.cert-card:hover .cert-actions { color: var(--ink); }
+.cert-verify { position: relative; z-index: 1; color: inherit; } /* above the stretched button */
+.cert-verify:hover { color: var(--link-hover); }
+@media (max-width: 900px) {
+  /* Wider cards swing further when tilted: tilt half as much so a row never covers the links of the row above. */
+  .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cert-card { transform: rotate(calc(var(--rot, 0deg) / 2)) translateY(calc(var(--ty, 0px) / 2)); }
+}
+@media (max-width: 560px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cert-card { padding: 18px 10px; } }
 
 /* ---------- Screenshot viewer (Lightbox.tsx) ----------
    A full-screen modal <dialog>: the dialog itself is the dark backdrop, so a
@@ -573,6 +598,9 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 @keyframes lb-pop { from { opacity: 0; transform: scale(.97); } }
 .lb-caption { font-size: 12px; color: #d4d4d4; display: flex; gap: 12px; pointer-events: auto; }
 .lb-count { flex: none; white-space: nowrap; color: #8a8a8a; }
+.lb-text { display: flex; flex-direction: column; gap: 4px; }
+.lb-note { max-width: 72ch; font-size: 11px; line-height: 1.5; color: #8a8a8a; }
+.lb-figure:has(.lb-note) .lb-img { max-height: calc(100dvh - 180px); }
 .lb-btn {
   position: absolute; width: 44px; height: 44px; border-radius: 50%; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
@@ -611,16 +639,6 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   .hero-bio { font-size: 14px; }
   .hero-meta { align-items: center; }
   .hero .avail { justify-content: center; }
-  .certs { gap: 12px; }
-  /* Title and issuer beside a small thumbnail; the description gets the card's full width below. */
-  .cert { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 14px; padding: 12px; }
-  .cert-thumb { width: 92px; grid-row: 1 / span 2; }
-  .cert-body { display: contents; }
-  .cert-body h3 { align-self: end; }
-  .cert-meta { align-self: start; margin-bottom: 0; }
-  .cert-detail, .cert-verify { grid-column: 1 / -1; }
-  .cert-detail { margin-top: 12px; }
-  .cert-verify { justify-self: start; }
   .hero-meta-row { justify-content: center; gap: 10px 18px; }
   .hero-meta-row .soc-label { display: none; } /* icon-only so email, GitHub and Facebook share a line */
   .hero-meta-row .soc .icon { width: 18px; height: 18px; }
