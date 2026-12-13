@@ -32,6 +32,21 @@ export const links = {
 
 export const emailConfigured = links.email !== undefined;
 
+export interface Availability {
+  /** What you're open to. */
+  status: string;
+  /** First month you can start, as YYYY-MM. Shown as "from January 2027" until then, "available now" after. */
+  from: string;
+  where: string;
+}
+
+/** Shown at the top of the hero and in Contact. Set to null once you're no longer looking. */
+export const availability: Availability | null = {
+  status: 'Open to OJT / internship',
+  from: '2027-01',
+  where: 'Davao City or remote',
+};
+
 export interface Experience {
   /** First year (or month and year) of the role. */
   start: string;

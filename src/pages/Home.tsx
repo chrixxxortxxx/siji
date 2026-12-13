@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { AvailabilityNote } from '../components/AvailabilityNote';
 import { ContactForm } from '../components/ContactForm';
 import { GazePortrait } from '../components/GazePortrait';
 import { FacebookIcon, GitHubIcon, Icon } from '../components/Icon';
@@ -48,6 +49,7 @@ export function Home() {
             <GazePortrait className="pop hero-photo" basePath={site.gazePhotos} maskPath={site.gazeMasks} alt={site.name} />
           </div>
           <div className="hero-text">
+            <AvailabilityNote className="in" style={{ animationDelay: '.1s' }} />
             <p className="lab in" style={{ animationDelay: '.15s' }}>{site.tagline}</p>
             <h1 className="in" style={{ animationDelay: '.25s' }}>{site.name}</h1>
             <p className="hero-role in" style={{ animationDelay: '.4s' }}>{site.role}</p>
@@ -182,9 +184,10 @@ export function Home() {
             <div className="rv contact-text">
               <p className="lab">05 / Contact</p>
               <h2 className="h2" style={{ marginBottom: 16 }}>Get in touch</h2>
-              <p className="muted" style={{ marginBottom: 28 }}>
+              <p className="muted" style={{ marginBottom: 16 }}>
                 Have a project, opportunity, or technical idea? Feel free to reach out.
               </p>
+              <AvailabilityNote className="rv2" style={{ marginBottom: 28 }} />
               <ul className="mono contact-list">
                 <li className="rv2"><a href={links.email ?? '#'} className="soc">email&nbsp;&nbsp;&nbsp;&nbsp;{site.email}</a></li>
                 <li className="rv2"><a href={links.github ?? '#'} className="soc">github&nbsp;&nbsp;&nbsp;github.com/{site.githubUser}</a></li>

@@ -414,6 +414,15 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 }
 .xp-now::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ok-dot); animation: blink 2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .35; } }
+
+/* Availability line (hero + contact): same green pill as the "Current" badge. */
+.avail { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 16px; font: 12px var(--mono); }
+.avail-pill {
+  display: inline-flex; align-items: center; gap: 7px; font-weight: 500;
+  color: var(--ok); border: 1px solid var(--ok-line); background: var(--ok-bg); border-radius: 999px; padding: 3px 11px;
+}
+.avail-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ok-dot); animation: blink 2s ease-in-out infinite; }
+.avail-when { color: var(--ink-3); }
 .xp-org { margin: 0 0 10px; color: var(--ink-2); }
 .xp-body ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
 .xp-body li + li { margin-top: 2px; }
@@ -581,6 +590,7 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   .hero-role { font-size: 16px; margin-bottom: 16px; }
   .hero-bio { font-size: 14px; }
   .hero-meta { align-items: center; }
+  .hero .avail { justify-content: center; }
   .hero-meta-row { justify-content: center; gap: 10px 18px; }
   .hero-meta-row .soc-label { display: none; } /* icon-only so email, GitHub and Facebook share a line */
   .hero-meta-row .soc .icon { width: 18px; height: 18px; }
