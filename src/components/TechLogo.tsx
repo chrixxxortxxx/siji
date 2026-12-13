@@ -7,10 +7,14 @@ interface TechLogoProps {
   labelled?: boolean;
 }
 
+/** Logos whose brand colour is black: drawn in the text colour so they stay visible in the dark theme. */
+const MONOCHROME: ReadonlySet<TechName> = new Set<TechName>(['GitHub']);
+
 export function TechLogo({ name, size = 14, labelled = false }: TechLogoProps) {
   const icon = techIcons[name];
   const viewBox = 'viewBox' in icon ? icon.viewBox : '0 0 24 24';
   const fillRule = 'fillRule' in icon ? icon.fillRule : 'nonzero';
+  const fill = MONOCHROME.has(name) ? 'currentColor' : icon.color;
   return (
     <svg
       width={size}
@@ -18,7 +22,7 @@ export function TechLogo({ name, size = 14, labelled = false }: TechLogoProps) {
       viewBox={viewBox}
       {...(labelled ? { role: 'img', 'aria-label': name } : { 'aria-hidden': true })}
     >
-      <path d={icon.path} fill={icon.color} fillRule={fillRule} />
+      <path d={icon.path} fill={fill} fillRule={fillRule} />
     </svg>
   );
 }

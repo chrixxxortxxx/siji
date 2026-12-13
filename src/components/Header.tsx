@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { links, site } from '../data/site';
 import { FacebookIcon, GitHubIcon, Icon } from './Icon';
+import { ThemeToggle } from './ThemeToggle';
 
 interface NavItem {
   label: string;
@@ -32,31 +33,35 @@ export function Header() {
           {site.handle}
         </Link>
 
-        <div className="nav-links">
-          {NAV.map((item) => (
-            <NavLink key={item.label} to={item.to} className={() => `nl${item.match(pathname, hash) ? ' on' : ''}`}>
-              {item.label}
-            </NavLink>
-          ))}
-          <span className="nav-sep" aria-hidden="true" />
-          <a href={links.github ?? '#'} aria-label="GitHub" className="soc">
-            <GitHubIcon />
-          </a>
-          <a href={links.facebook ?? '#'} aria-label="Facebook" className="soc">
-            <FacebookIcon />
-          </a>
-        </div>
+        <div className="nav-end">
+          <div className="nav-links">
+            {NAV.map((item) => (
+              <NavLink key={item.label} to={item.to} className={() => `nl${item.match(pathname, hash) ? ' on' : ''}`}>
+                {item.label}
+              </NavLink>
+            ))}
+            <span className="nav-sep" aria-hidden="true" />
+            <a href={links.github ?? '#'} aria-label="GitHub" className="soc">
+              <GitHubIcon />
+            </a>
+            <a href={links.facebook ?? '#'} aria-label="Facebook" className="soc">
+              <FacebookIcon />
+            </a>
+          </div>
 
-        <button
-          type="button"
-          className="menu-btn"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-        >
-          <Icon name={open ? 'close' : 'menu'} size={20} />
-        </button>
+          <ThemeToggle />
+
+          <button
+            type="button"
+            className="menu-btn"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            <Icon name={open ? 'close' : 'menu'} size={20} />
+          </button>
+        </div>
       </nav>
 
       <div id="mobile-menu" className={`menu${open ? ' open' : ''}`}>
