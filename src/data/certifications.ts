@@ -4,8 +4,10 @@ export interface Certification {
   title: string;
   /** Who issued it, as shown on the card. */
   issuer: string;
-  /** Month and year it was issued. */
-  date: string;
+  /** When it was issued, as YYYY-MM. */
+  issued: string;
+  /** One of the few shown on the home page; the rest are on /certifications. */
+  featured?: boolean;
   category: CertCategory;
   /** What it was for, as stated on the certificate. Shown in the viewer caption. */
   detail: string;
@@ -18,6 +20,12 @@ export interface Certification {
 }
 
 export const certImage = (c: Certification) => `/media/certs/${c.image}.webp`;
+export const certYear = (c: Certification) => c.issued.slice(0, 4);
+/** "November 2025" */
+export const certDate = (c: Certification) => {
+  const [year, month] = c.issued.split('-').map(Number);
+  return new Date(year ?? 0, (month ?? 1) - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+};
 
 const LOGOS = '/media/certs/logos';
 
@@ -29,17 +37,18 @@ export const certifications: Certification[] = [
   {
     title: 'Information Management (CC105)',
     issuer: 'CodeChum',
-    date: 'May 2025',
+    issued: '2025-05',
     category: 'Courses',
     detail: 'Course completion on the college’s CodeChum platform',
     image: 'codechum-information-management',
+    featured: true,
     logo: `${LOGOS}/codechum.webp`,
     verifyUrl: 'https://hcdc.codechum.com/certificates/11074',
   },
   {
     title: 'Python Development and Python Programming Fundamentals',
     issuer: 'Udemy',
-    date: 'June 2024',
+    issued: '2024-06',
     category: 'Courses',
     detail: 'MTF Institute · 3 hours',
     image: 'udemy-python',
@@ -49,7 +58,7 @@ export const certifications: Certification[] = [
   {
     title: 'The Complete C Programming Course for Basic to Expert',
     issuer: 'Udemy',
-    date: 'June 2024',
+    issued: '2024-06',
     category: 'Courses',
     detail: 'Maria EduCare · 2 hours',
     image: 'udemy-c',
@@ -59,7 +68,7 @@ export const certifications: Certification[] = [
   {
     title: 'React.JS Crash Course: The Complete Course for Beginners',
     issuer: 'Udemy',
-    date: 'June 2024',
+    issued: '2024-06',
     category: 'Courses',
     detail: 'Meta Brains · 2 hours',
     image: 'udemy-react',
@@ -69,20 +78,27 @@ export const certifications: Certification[] = [
   {
     title: 'Educational Tour in Cebu and Bohol',
     issuer: 'World of Adventures Travel and Tours',
-    date: 'November 2025',
+    issued: '2025-11',
     category: 'Training & events',
     detail:
       'Company visits to Worldtech Information Solutions, Rivan IT Cebu, Mata Technologies, CodeChum and Bohol’s Telephone and Radio System Integrated Emergency Response',
     image: 'edu-tour-cebu-bohol',
+    featured: true,
     logo: `${LOGOS}/watt.webp`,
   },
   {
     title: 'Full Mission Bridge Simulator System installation',
     issuer: 'Holy Cross of Davao College · DMU SIM',
-    date: 'August 2025',
+    issued: '2025-08',
     category: 'Training & events',
     detail: 'Took part in installing the VDragon 5000 ship-handling, ECDIS radar and SmartLoad cargo simulators',
     image: 'dmu-bridge-simulator',
+    featured: true,
     logo: `${LOGOS}/hcdc.webp`,
   },
 ];
+
+/** Shown on the home page, newest first. */
+export const featuredCertifications = certifications
+  .filter((c) => c.featured)
+  .sort((a, b) => b.issued.localeCompare(a.issued));

@@ -17,6 +17,7 @@ const NAV: NavItem[] = [
   { label: 'About', to: '/#about', match: (p, h) => p === '/' && h === '#about' },
   { label: 'Experience', to: '/#experience', match: (p, h) => p === '/' && h === '#experience' },
   { label: 'Projects', to: '/projects', match: (p) => p.startsWith('/projects') },
+  { label: 'Certifications', to: '/certifications', match: (p) => p === '/certifications' },
   { label: 'Contact', to: '/#contact', match: (p, h) => p === '/' && h === '#contact' },
 ];
 

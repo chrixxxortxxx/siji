@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { AvailabilityNote } from '../components/AvailabilityNote';
-import { Certifications } from '../components/Certifications';
+import { CertWall } from '../components/CertWall';
 import { ContactForm } from '../components/ContactForm';
 import { GazePortrait } from '../components/GazePortrait';
 import { FacebookIcon, GitHubIcon, Icon } from '../components/Icon';
 import { ProjectFan } from '../components/ProjectFan';
 import { SkillsStrip } from '../components/SkillsStrip';
+import { certifications, featuredCertifications } from '../data/certifications';
 import { projects } from '../data/projects';
 import { experience, itSupportSkills, links, site } from '../data/site';
 
@@ -173,9 +174,9 @@ export function Home() {
             <div className="rv">
               <p className="lab">04 / Certifications</p>
               <h2 className="h2" style={{ marginBottom: 8 }}>Certifications</h2>
-              <p className="muted-sm cert-intro">Courses, trainings and school events. Click a card to view the certificate.</p>
+              <p className="muted-sm cert-intro">The latest few. Click a card to view the certificate.</p>
             </div>
-            <Certifications />
+            <CertWall certs={featuredCertifications} more={{ to: '/certifications', total: certifications.length }} />
           </div>
         </section>
 

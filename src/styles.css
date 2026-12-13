@@ -163,6 +163,8 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .nav-sep { width: 1px; height: 18px; background: var(--line); }
 .nav-end { display: flex; align-items: center; gap: 22px; }
 .nav-tools { display: flex; gap: 8px; }
+/* Six links plus icons: tighten the spacing on narrow desktops / tablets so the bar still fits on one line. */
+@media (max-width: 1000px) { .nav-links { gap: 16px; } .nav-end { gap: 14px; } }
 
 /* Header icon buttons (sound, theme). */
 .hdr-btn {
@@ -451,6 +453,8 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 
 /* ---------- Projects page ---------- */
 .projects-page { max-width: 880px; padding-top: 64px; padding-bottom: 96px; }
+.certs-page { padding-top: 64px; padding-bottom: 96px; }
+.certs-page .cert-wall { margin-top: 8px; }
 .page-title { font-size: 30px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 20px; }
 .page-intro { margin: 0 0 32px; max-width: 620px; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
@@ -567,6 +571,13 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
 .cert-card:hover .cert-actions { color: var(--ink); }
 .cert-verify { position: relative; z-index: 1; color: inherit; } /* above the stretched button */
 .cert-verify:hover { color: var(--link-hover); }
+/* The "see all" card at the end of the home row. */
+.cert-more { justify-content: center; background: none; box-shadow: none; }
+.cert-more::before { border-style: dashed; border-color: var(--line-2); }
+.cert-more-icon { display: grid; place-items: center; padding: 0; background: var(--surface); color: var(--ink-2); border-radius: 50%; }
+.cert-more .cert-open { cursor: pointer; }
+.cert-more:hover .cert-more-icon { color: var(--ink); }
+.cert-more:hover { box-shadow: 0 26px 46px -22px rgb(10 10 10 / .3); background: var(--surface); }
 @media (max-width: 900px) {
   /* Wider cards swing further when tilted: tilt half as much so a row never covers the links of the row above. */
   .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -668,7 +679,7 @@ a:hover .arr, button:hover .arr { transform: translateX(4px); }
   .contact-form { grid-template-columns: 1fr; }
   .contact-form .btn { width: 100%; justify-content: center; height: 46px; }
 
-  .projects-page { padding-top: 40px; }
+  .projects-page, .certs-page { padding-top: 40px; }
   .card { padding: 20px; }
   .card-grid { grid-template-columns: 1fr; gap: 14px; }
 
