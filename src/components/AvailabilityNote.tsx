@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { availability } from '../data/site';
 
 /** "from January 2027" before that month starts, "available now" from then on. */
-function startText(from: string): string {
+export function startText(from: string): string {
   const [year, month] = from.split('-').map(Number);
   if (!year || !month) return '';
   const start = new Date(year, month - 1, 1);

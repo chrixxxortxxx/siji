@@ -1,28 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { links, site } from '../data/site';
+import { NAV, useCurrentNav } from '../lib/nav';
 import { FacebookIcon, GitHubIcon, Icon } from './Icon';
 import { SoundToggle } from './SoundToggle';
 import { ThemeToggle } from './ThemeToggle';
 
-interface NavItem {
-  label: string;
-  to: string;
-  /** Which page/section marks this item as current. */
-  match: (path: string, hash: string) => boolean;
-}
-
-const NAV: NavItem[] = [
-  { label: 'Home', to: '/', match: (p, h) => p === '/' && (h === '' || h === '#home') },
-  { label: 'About', to: '/#about', match: (p, h) => p === '/' && h === '#about' },
-  { label: 'Experience', to: '/#experience', match: (p, h) => p === '/' && h === '#experience' },
-  { label: 'Projects', to: '/projects', match: (p) => p.startsWith('/projects') },
-  { label: 'Certifications', to: '/certifications', match: (p) => p === '/certifications' },
-  { label: 'Contact', to: '/#contact', match: (p, h) => p === '/' && h === '#contact' },
-];
-
+/** Top bar for tablets and phones; wide screens get the Sidebar instead. */
 export function Header() {
   const { pathname, hash } = useLocation();
+  const current = useCurrentNav();
   const [open, setOpen] = useState(false);
 
   // Close the mobile menu after navigating.
@@ -37,8 +24,8 @@ export function Header() {
 
         <div className="nav-end">
           <div className="nav-links">
-            {NAV.map((item) => (
-              <NavLink key={item.label} to={item.to} className={() => `nl${item.match(pathname, hash) ? ' on' : ''}`}>
+            {NAV.filter((item) => !item.sidebarOnly).map((item) => (
+              <NavLink key={item.label} to={item.to} className={() => `nl${item.label === current ? ' on' : ''}`}>
                 {item.label}
               </NavLink>
             ))}
@@ -73,7 +60,7 @@ export function Header() {
         <nav aria-label="Main (mobile)">
           <div className="menu-inner">
             {NAV.map((item) => (
-              <Link key={item.label} to={item.to} className={item.match(pathname, hash) ? 'on' : undefined}>
+              <Link key={item.label} to={item.to} className={item.label === current ? 'on' : undefined}>
                 {item.label}
               </Link>
             ))}

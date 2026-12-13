@@ -152,7 +152,7 @@ export function Home() {
           </div>
         </section>
 
-        <section className="sec">
+        <section id="skills" className="sec">
           <div className="wrap rv">
             <p className="lab">03 / Skills</p>
             <h2 className="h2" style={{ marginBottom: 8 }}>Technical skills</h2>
@@ -185,7 +185,7 @@ export function Home() {
           </div>
         </section>
 
-        <section className="sec">
+        <section id="projects" className="sec">
           <div className="wrap">
             <div className="rv section-bar">
               <p className="mono section-kicker">05 — projects</p>

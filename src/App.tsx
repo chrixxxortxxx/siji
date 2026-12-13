@@ -2,6 +2,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ScrollManager } from './components/ScrollManager';
+import { Sidebar } from './components/Sidebar';
 import { Certifications } from './pages/Certifications';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
@@ -13,6 +14,7 @@ export function App() {
   return (
     <div className="page">
       <ScrollManager />
+      <Sidebar />
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
